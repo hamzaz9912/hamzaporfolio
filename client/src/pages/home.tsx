@@ -8,6 +8,7 @@ import Contact from "@/components/sections/contact";
 import Footer from "@/components/sections/footer";
 import FloatingButtons from "@/components/ui/floating-buttons";
 import BackToTop from "@/components/ui/back-to-top";
+import Chatbot from "@/components/ui/chatbot";
 
 export default function Home() {
   useEffect(() => {
@@ -72,6 +73,7 @@ export default function Home() {
       <Footer />
       <FloatingButtons />
       <BackToTop />
+      <Chatbot />
     </div>
   );
 }
