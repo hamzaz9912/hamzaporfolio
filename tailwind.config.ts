@@ -96,6 +96,31 @@ export default {
           from: { opacity: "0", transform: "translateY(40px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        slideInLeft: {
+          from: { opacity: "0", transform: "translateX(-50px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        slideInRight: {
+          from: { opacity: "0", transform: "translateX(50px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        scaleIn: {
+          from: { opacity: "0", transform: "scale(0.8)" },
+          to: { opacity: "1", transform: "scale(1)" },
+        },
+        typewriter: {
+          from: { width: "0" },
+          to: { width: "100%" },
+        },
+        blinkCursor: {
+          "from, to": { borderColor: "transparent" },
+          "50%": { borderColor: "white" },
+        },
+        gradientShift: {
+          "0%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+          "100%": { backgroundPosition: "0% 50%" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -103,7 +128,16 @@ export default {
         float: "float 3s ease-in-out infinite",
         fadeIn: "fadeIn 0.8s ease-out",
         slideUp: "slideUp 0.6s ease-out",
+        slideInLeft: "slideInLeft 0.8s ease-out",
+        slideInRight: "slideInRight 0.8s ease-out",
+        scaleIn: "scaleIn 0.6s ease-out",
+        typewriter: "typewriter 4s steps(40, end)",
+        blinkCursor: "blinkCursor 0.75s step-end infinite",
+        gradientShift: "gradientShift 3s ease infinite",
         "pulse-slow": "pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite",
+        "float-slow": "float 6s ease-in-out infinite",
+        "float-fast": "float 2s ease-in-out infinite",
+        "spin-slow": "spin 3s linear infinite",
       },
     },
   },

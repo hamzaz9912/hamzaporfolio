@@ -53,81 +53,116 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-20 bg-white">
+    <section id="projects" className="py-20 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="scroll-animate">
-          <h2 className="text-4xl font-bold text-center mb-16 text-foreground">Featured Projects</h2>
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-6 text-foreground animate-slideUp">
+              Featured Projects
+            </h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full animate-scaleIn"></div>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg animate-fadeIn">
+              Here are some of my recent projects that showcase my expertise in MERN stack development
+            </p>
+          </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <div
                 key={project.id}
-                className="bg-card rounded-xl shadow-lg overflow-hidden card-hover"
+                className="bg-card dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 hover:scale-105 relative"
+                style={{ animationDelay: `${index * 0.2}s` }}
                 data-testid={`project-card-${project.id}`}
               >
-                <img
-                  src={project.image}
-                  alt={`${project.title} interface`}
-                  className="w-full h-48 object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-3 text-card-foreground">{project.title}</h3>
-                  <p className="text-muted-foreground mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className={`px-3 py-1 ${project.techColors} rounded-full text-sm`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {/* Animated border */}
+                <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 p-0.5">
+                  <div className="bg-card dark:bg-gray-800 rounded-xl h-full w-full"></div>
+                </div>
+                
+                <div className="relative z-10">
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} interface`}
+                      className="w-full h-48 object-cover transform group-hover:scale-110 transition-transform duration-700"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    
+                    {/* Floating project number */}
+                    <div className="absolute top-4 left-4 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-bold text-sm animate-pulse-slow">
+                      {project.id}
+                    </div>
                   </div>
-                  <div className="flex gap-4">
-                    <a
-                      href="#"
-                      className={`${project.techColors.includes('primary') ? 'text-primary hover:text-primary/80' : 
-                                 project.techColors.includes('accent') ? 'text-accent hover:text-accent/80' :
-                                 project.techColors.includes('green') ? 'text-green-700 hover:text-green-600' :
-                                 project.techColors.includes('purple') ? 'text-purple-700 hover:text-purple-600' :
-                                 project.techColors.includes('orange') ? 'text-orange-700 hover:text-orange-600' :
-                                 'text-blue-700 hover:text-blue-600'} font-semibold`}
-                      data-testid={`link-code-${project.id}`}
-                    >
-                      <Github className="w-4 h-4 inline mr-2" />
-                      Code
-                    </a>
-                    <a
-                      href="#"
-                      className={`${project.techColors.includes('primary') ? 'text-primary hover:text-primary/80' : 
-                                 project.techColors.includes('accent') ? 'text-accent hover:text-accent/80' :
-                                 project.techColors.includes('green') ? 'text-green-700 hover:text-green-600' :
-                                 project.techColors.includes('purple') ? 'text-purple-700 hover:text-purple-600' :
-                                 project.techColors.includes('orange') ? 'text-orange-700 hover:text-orange-600' :
-                                 'text-blue-700 hover:text-blue-600'} font-semibold`}
-                      data-testid={`link-demo-${project.id}`}
-                    >
-                      <ExternalLink className="w-4 h-4 inline mr-2" />
-                      Live Demo
-                    </a>
+                  
+                  <div className="p-6">
+                    <h3 className="text-xl font-semibold mb-3 text-card-foreground group-hover:text-primary transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <p className="text-muted-foreground mb-4 leading-relaxed">
+                      {project.description}
+                    </p>
+                    
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {project.technologies.map((tech, techIndex) => (
+                        <span
+                          key={tech}
+                          className={`px-3 py-1 ${project.techColors} rounded-full text-sm transform hover:scale-110 transition-transform duration-300 cursor-default`}
+                          style={{ animationDelay: `${techIndex * 0.1}s` }}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <div className="flex gap-4">
+                      <a
+                        href="#"
+                        className={`flex items-center px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
+                          project.techColors.includes('primary') ? 'bg-primary/10 text-primary hover:bg-primary hover:text-white' : 
+                          project.techColors.includes('accent') ? 'bg-accent/10 text-accent hover:bg-accent hover:text-white' :
+                          project.techColors.includes('green') ? 'bg-green-100 text-green-700 hover:bg-green-600 hover:text-white' :
+                          project.techColors.includes('purple') ? 'bg-purple-100 text-purple-700 hover:bg-purple-600 hover:text-white' :
+                          project.techColors.includes('orange') ? 'bg-orange-100 text-orange-700 hover:bg-orange-600 hover:text-white' :
+                          'bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white'
+                        }`}
+                        data-testid={`link-code-${project.id}`}
+                      >
+                        <Github className="w-4 h-4 mr-2" />
+                        Code
+                      </a>
+                      <a
+                        href="#"
+                        className={`flex items-center px-4 py-2 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-lg ${
+                          project.techColors.includes('primary') ? 'bg-primary/10 text-primary hover:bg-primary hover:text-white' : 
+                          project.techColors.includes('accent') ? 'bg-accent/10 text-accent hover:bg-accent hover:text-white' :
+                          project.techColors.includes('green') ? 'bg-green-100 text-green-700 hover:bg-green-600 hover:text-white' :
+                          project.techColors.includes('purple') ? 'bg-purple-100 text-purple-700 hover:bg-purple-600 hover:text-white' :
+                          project.techColors.includes('orange') ? 'bg-orange-100 text-orange-700 hover:bg-orange-600 hover:text-white' :
+                          'bg-blue-100 text-blue-700 hover:bg-blue-600 hover:text-white'
+                        }`}
+                        data-testid={`link-demo-${project.id}`}
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        Live Demo
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          <div className="text-center mt-16">
             <a
               href="https://github.com/muhammad-hamza"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-300"
+              className="inline-flex items-center px-8 py-4 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-500 transform hover:scale-110 hover:shadow-2xl group relative overflow-hidden"
               data-testid="link-github-all"
             >
-              <Github className="w-5 h-5 mr-2" />
-              View All Projects on GitHub
+              <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
+              <Github className="w-5 h-5 mr-2 relative z-10 group-hover:animate-spin-slow" />
+              <span className="relative z-10">View All Projects on GitHub</span>
             </a>
           </div>
         </div>
