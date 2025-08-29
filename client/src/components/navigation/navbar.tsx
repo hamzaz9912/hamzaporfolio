@@ -1,15 +1,18 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link, useLocation } from "wouter";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   const navItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#skills", label: "Skills" },
-    { href: "#projects", label: "Projects" },
-    { href: "#contact", label: "Contact" },
+    { href: "/", label: "Home", type: "route" },
+    { href: "/experiences", label: "Experience", type: "route" },
+    { href: "#about", label: "About", type: "anchor" },
+    { href: "#skills", label: "Skills", type: "anchor" },
+    { href: "#projects", label: "Projects", type: "anchor" },
+    { href: "#contact", label: "Contact", type: "anchor" },
   ];
 
   return (
@@ -22,16 +25,34 @@ export default function Navbar() {
           
           {/* Desktop Navigation */}
           <div className="hidden md:flex space-x-8">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="nav-link text-foreground hover:text-primary"
-                data-testid={`nav-${item.label.toLowerCase()}`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              if (item.type === "route") {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`nav-link transition-colors duration-300 ${
+                      location === item.href 
+                        ? "text-primary font-semibold" 
+                        : "text-foreground hover:text-primary"
+                    }`}
+                    data-testid={`nav-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="nav-link text-foreground hover:text-primary"
+                  data-testid={`nav-${item.label.toLowerCase()}`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
           
           {/* Mobile Menu Button */}
@@ -52,17 +73,36 @@ export default function Navbar() {
         {isMobileMenuOpen && (
           <div className="md:hidden pb-4">
             <div className="flex flex-col space-y-2">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="nav-link text-foreground hover:text-primary py-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  data-testid={`mobile-nav-${item.label.toLowerCase()}`}
-                >
-                  {item.label}
-                </a>
-              ))}
+              {navItems.map((item) => {
+                if (item.type === "route") {
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`nav-link py-2 transition-colors duration-300 ${
+                        location === item.href 
+                          ? "text-primary font-semibold" 
+                          : "text-foreground hover:text-primary"
+                      }`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="nav-link text-foreground hover:text-primary py-2"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    data-testid={`mobile-nav-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}
