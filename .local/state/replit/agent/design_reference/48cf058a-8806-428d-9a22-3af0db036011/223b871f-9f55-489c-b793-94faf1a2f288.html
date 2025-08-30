@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Hamza - MERN Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    colors: {
+                        background: "var(--background)",
+                        foreground: "var(--foreground)",
+                        card: {
+                            DEFAULT: "var(--card)",
+                            foreground: "var(--card-foreground)",
+                        },
+                        primary: {
+                            DEFAULT: "var(--primary)",
+                            foreground: "var(--primary-foreground)",
+                        },
+                        secondary: {
+                            DEFAULT: "var(--secondary)",
+                            foreground: "var(--secondary-foreground)",
+                        },
+                        muted: {
+                            DEFAULT: "var(--muted)",
+                            foreground: "var(--muted-foreground)",
+                        },
+                        accent: {
+                            DEFAULT: "var(--accent)",
+                            foreground: "var(--accent-foreground)",
+                        },
+                        border: "var(--border)",
+                        ring: "var(--ring)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'fadeIn': 'fadeIn 0.8s ease-out',
+                        'slideUp': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            }
+        };
+    </script>
+    <style>
+        :root {
+            --background: hsl(210 40% 98%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(214 100% 42%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 47.4% 11.2%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(188 78% 41%);
+            --accent-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(214 100% 42%);
+            --radius: 0.75rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, hsl(214 100% 42%) 0%, hsl(188 78% 41%) 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, hsl(214 100% 42%) 0%, hsl(188 78% 41%) 100%);
+            color: white;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: hsl(214 100% 42%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .floating-element {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(2) {
+            animation-delay: -1s;
+        }
+
+        .floating-element:nth-child(3) {
+            animation-delay: -2s;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-animate.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.1);
+        }
+
+        .linkedin-btn {
+            background: #0077B5;
+            transition: all 0.3s ease;
+        }
+
+        .linkedin-btn:hover {
+            background: #005582;
+            transform: scale(1.1);
+        }
+
+        .github-btn {
+            background: #333;
+            transition: all 0.3s ease;
+        }
+
+        .github-btn:hover {
+            background: #000;
+            transform: scale(1.1);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold text-primary">MH</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-foreground hover:text-primary">Home</a>
+                    <a href="#about" class="nav-link text-foreground hover:text-primary">About</a>
+                    <a href="#skills" class="nav-link text-foreground hover:text-primary">Skills</a>
+                    <a href="#projects" class="nav-link text-foreground hover:text-primary">Projects</a>
+                    <a href="#contact" class="nav-link text-foreground hover:text-primary">Contact</a>
+                </div>
+                <button class="md:hidden text-foreground">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0">
+            <!-- Floating elements for animation -->
+            <div class="floating-element absolute top-20 left-10 w-16 h-16 bg-white/10 rounded-full"></div>
+            <div class="floating-element absolute top-40 right-20 w-12 h-12 bg-white/20 rounded-lg"></div>
+            <div class="floating-element absolute bottom-32 left-1/4 w-8 h-8 bg-white/15 rounded-full"></div>
+            <div class="floating-element absolute bottom-20 right-1/3 w-20 h-20 bg-white/10 rounded-xl"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="animate-fadeIn">
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6">
+                    Hi, I'm <span class="text-yellow-300">Muhammad Hamza</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-3xl mx-auto">
+                    MERN Stack Developer with 3+ years of experience building scalable web applications
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                        Download Resume
+                    </button>
+                    <a href="#projects" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition-all duration-300">
+                        View My Work
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="scroll-animate">
+                <h2 class="text-4xl font-bold text-center mb-16 text-foreground">About Me</h2>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <!-- Professional headshot placeholder -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=800" 
+                             alt="Professional headshot of Muhammad Hamza" 
+                             class="w-full max-w-md mx-auto rounded-2xl shadow-2xl card-hover"
+                             data-mock="true">
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-foreground">Passionate Full-Stack Developer</h3>
+                        <p class="text-muted-foreground mb-6 leading-relaxed">
+                            With over 3 years of experience in MERN stack development, I specialize in creating 
+                            robust, scalable web applications. My journey began with a passion for problem-solving 
+                            and has evolved into expertise in modern web technologies.
+                        </p>
+                        <p class="text-muted-foreground mb-8 leading-relaxed">
+                            I thrive on turning complex problems into simple, beautiful, and intuitive solutions. 
+                            When I'm not coding, you'll find me exploring new technologies and contributing to 
+                            open-source projects.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-6 bg-secondary rounded-lg">
+                                <div class="text-3xl font-bold text-primary mb-2">3+</div>
+                                <div class="text-muted-foreground">Years Experience</div>
+                            </div>
+                            <div class="text-center p-6 bg-secondary rounded-lg">
+                                <div class="text-3xl font-bold text-primary mb-2">50+</div>
+                                <div class="text-muted-foreground">Projects Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="scroll-animate">
+                <h2 class="text-4xl font-bold text-center mb-16 text-foreground">Technical Skills</h2>
+                
+                <!-- MERN Stack Highlight -->
+                <div class="text-center mb-12">
+                    <h3 class="text-2xl font-semibold mb-4 text-primary">MERN Stack Specialist</h3>
+                    <p class="text-muted-foreground max-w-2xl mx-auto">
+                        Expert in MongoDB, Express.js, React.js, and Node.js with hands-on experience 
+                        building full-stack applications from concept to deployment.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                    <!-- Frontend Skills -->
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-react text-4xl text-blue-500 mb-4"></i>
+                        <h4 class="font-semibold">React.js</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-js-square text-4xl text-yellow-500 mb-4"></i>
+                        <h4 class="font-semibold">JavaScript</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-html5 text-4xl text-orange-500 mb-4"></i>
+                        <h4 class="font-semibold">HTML5</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-css3-alt text-4xl text-blue-600 mb-4"></i>
+                        <h4 class="font-semibold">CSS3</h4>
+                    </div>
+
+                    <!-- Backend Skills -->
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-node-js text-4xl text-green-500 mb-4"></i>
+                        <h4 class="font-semibold">Node.js</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fas fa-server text-4xl text-gray-600 mb-4"></i>
+                        <h4 class="font-semibold">Express.js</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fas fa-database text-4xl text-green-600 mb-4"></i>
+                        <h4 class="font-semibold">MongoDB</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fas fa-database text-4xl text-blue-700 mb-4"></i>
+                        <h4 class="font-semibold">MySQL</h4>
+                    </div>
+
+                    <!-- Tools & Others -->
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-git-alt text-4xl text-red-500 mb-4"></i>
+                        <h4 class="font-semibold">Git</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-aws text-4xl text-orange-400 mb-4"></i>
+                        <h4 class="font-semibold">AWS</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fab fa-docker text-4xl text-blue-500 mb-4"></i>
+                        <h4 class="font-semibold">Docker</h4>
+                    </div>
+                    
+                    <div class="skill-card bg-white p-6 rounded-xl text-center shadow-lg">
+                        <i class="fas fa-mobile-alt text-4xl text-purple-500 mb-4"></i>
+                        <h4 class="font-semibold">React Native</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="scroll-animate">
+                <h2 class="text-4xl font-bold text-center mb-16 text-foreground">Featured Projects</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project 1 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- E-commerce application project showcase -->
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="E-commerce web application interface" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">E-Commerce Platform</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Full-stack MERN application with user authentication, payment integration, 
+                                and admin dashboard. Features include product catalog, shopping cart, and order management.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Node.js</span>
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">MongoDB</span>
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm">Stripe</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-primary/80 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-primary hover:text-primary/80 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- Task management dashboard project -->
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Task management dashboard interface with charts and kanban board" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">Project Management Tool</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Collaborative project management application with real-time updates, 
+                                kanban boards, team chat, and analytics dashboard.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Express</span>
+                                <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">Socket.io</span>
+                                <span class="px-3 py-1 bg-accent/10 text-accent rounded-full text-sm">MongoDB</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-accent hover:text-accent/80 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-accent hover:text-accent/80 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- Social media dashboard application -->
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Social media analytics dashboard with graphs and metrics" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">Social Media Dashboard</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Analytics dashboard for social media management with data visualization, 
+                                post scheduling, and performance tracking across multiple platforms.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Node.js</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">Chart.js</span>
+                                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm">APIs</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-green-700 hover:text-green-600 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-green-700 hover:text-green-600 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- Real-time chat application -->
+                        <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Modern chat application interface with message bubbles" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">Real-time Chat App</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Modern chat application with real-time messaging, file sharing, 
+                                group chats, and user presence indicators.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Socket.io</span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">Node.js</span>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">MongoDB</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-purple-700 hover:text-purple-600 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-purple-700 hover:text-purple-600 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 5 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- Restaurant ordering system -->
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Restaurant ordering system interface showing menu items" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">Restaurant Ordering System</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Online food ordering platform with menu management, order tracking, 
+                                payment processing, and delivery integration.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">React</span>
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">Express</span>
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">MongoDB</span>
+                                <span class="px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-sm">PayPal</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-orange-700 hover:text-orange-600 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-orange-700 hover:text-orange-600 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 6 -->
+                    <div class="bg-card rounded-xl shadow-lg overflow-hidden card-hover">
+                        <!-- Finance tracking mobile app -->
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                             alt="Personal finance mobile app showing expense tracking charts" 
+                             class="w-full h-48 object-cover"
+                             data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-3 text-card-foreground">Personal Finance Tracker</h3>
+                            <p class="text-muted-foreground mb-4">
+                                Mobile application for expense tracking, budget planning, 
+                                and financial goals with detailed analytics and reports.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">React Native</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Node.js</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">MongoDB</span>
+                                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">Charts</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-blue-700 hover:text-blue-600 font-semibold">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                                <a href="#" class="text-blue-700 hover:text-blue-600 font-semibold">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="#" class="inline-flex items-center px-8 py-3 border-2 border-primary text-primary rounded-lg font-semibold hover:bg-primary hover:text-white transition-all duration-300">
+                        <i class="fab fa-github mr-2"></i>
+                        View All Projects on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 gradient-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="scroll-animate">
+                <h2 class="text-4xl font-bold text-center mb-16 text-white">Let's Work Together</h2>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-6 text-white">Get In Touch</h3>
+                        <p class="text-white/90 mb-8 leading-relaxed">
+                            I'm always interested in new opportunities and exciting projects. 
+                            Whether you're looking for a developer, have a question, or just want to connect, 
+                            I'd love to hear from you!
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-2xl text-white mr-4"></i>
+                                <div>
+                                    <div class="text-white font-semibold">Email</div>
+                                    <div class="text-white/80" data-bind="email">muhammad.hamza@example.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-2xl text-white mr-4"></i>
+                                <div>
+                                    <div class="text-white font-semibold">Phone</div>
+                                    <div class="text-white/80" data-bind="phone">+92 300 1234567</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-2xl text-white mr-4"></i>
+                                <div>
+                                    <div class="text-white font-semibold">Location</div>
+                                    <div class="text-white/80" data-bind="location">Karachi, Pakistan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8">
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Name</label>
+                                <input type="text" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder="Your Name">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder="your@email.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-white font-semibold mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder="Tell me about your project..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-white text-primary px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="text-2xl font-bold mb-6">Muhammad Hamza</div>
+                <p class="text-gray-400 mb-8 max-w-md mx-auto">
+                    MERN Stack Developer passionate about creating innovative web solutions
+                </p>
+                
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors duration-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors duration-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-2xl transition-colors duration-300">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+                
+                <div class="border-t border-gray-800 pt-8">
+                    <p class="text-gray-400">
+                        © 2024 Muhammad Hamza. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="fixed bottom-6 right-6 flex flex-col space-y-4 z-50">
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/923001234567" target="_blank" class="whatsapp-btn text-white p-4 rounded-full shadow-lg">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+        
+        <!-- LinkedIn Button -->
+        <a href="https://linkedin.com/in/muhammad-hamza" target="_blank" class="linkedin-btn text-white p-4 rounded-full shadow-lg">
+            <i class="fab fa-linkedin text-2xl"></i>
+        </a>
+        
+        <!-- GitHub Button -->
+        <a href="https://github.com/muhammad-hamza" target="_blank" class="github-btn text-white p-4 rounded-full shadow-lg">
+            <i class="fab fa-github text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 left-6 bg-primary text-white p-3 rounded-full shadow-lg opacity-0 transition-all duration-300 transform scale-0 z-50">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        (function() {
+            // Scroll animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.scroll-animate').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Back to top functionality
+            const backToTopButton = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.remove('opacity-0', 'scale-0');
+                    backToTopButton.classList.add('opacity-100', 'scale-100');
+                } else {
+                    backToTopButton.classList.add('opacity-0', 'scale-0');
+                    backToTopButton.classList.remove('opacity-100', 'scale-100');
+                }
+            });
+
+            backToTopButton.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Mobile menu functionality
+            // TODO: Implement mobile menu toggle logic
+
+            // Form submission
+            // TODO: Implement form validation and submission logic
+
+            // Active navigation link highlighting
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('text-primary');
+                    link.classList.add('text-foreground');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.remove('text-foreground');
+                        link.classList.add('text-primary');
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
