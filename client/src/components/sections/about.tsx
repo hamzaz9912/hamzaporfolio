@@ -56,13 +56,13 @@ export default function About() {
                 <div className="space-y-4">
                   <p className="text-muted-foreground leading-relaxed text-lg animate-fadeIn" style={{ animationDelay: '0.2s' }}>
                     With over 3 years of experience in MERN stack development, I specialize in creating 
-                    robust, scalable web applications. My journey began with a passion for problem-solving 
-                    and has evolved into expertise in modern web technologies.
+                    robust, scalable web applications. My journey began after completing my Bachelor's degree 
+                    in December 2021, starting as a React Native intern at Kodex Tech.
                   </p>
                   <p className="text-muted-foreground leading-relaxed text-lg animate-fadeIn" style={{ animationDelay: '0.4s' }}>
-                    I thrive on turning complex problems into simple, beautiful, and intuitive solutions. 
-                    When I'm not coding, you'll find me exploring new technologies and contributing to 
-                    open-source projects.
+                    From React Native development at Kodex Tech to MERN stack expertise at Bravin Tech, 
+                    PSEB bootcamp training, and now as a Software Engineer at Built in Logix, I've 
+                    consistently grown through each role, turning complex problems into elegant solutions.
                   </p>
                 </div>
 

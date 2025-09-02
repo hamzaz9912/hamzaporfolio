@@ -45,8 +45,8 @@ A modern, animated portfolio website built with React, TypeScript, and Tailwind 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/muhammad-hamza/portfolio-website.git
-   cd portfolio-website
+   git clone https://github.com/hamza-zafar/portfolio.git
+   cd portfolio
    ```
 
 2. **Install dependencies**
@@ -190,10 +190,12 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Contact
 
-- **Email**: muhammad.hamza@example.com
-- **LinkedIn**: [linkedin.com/in/muhammad-hamza](https://linkedin.com/in/muhammad-hamza)
-- **GitHub**: [github.com/muhammad-hamza](https://github.com/muhammad-hamza)
-- **WhatsApp**: +92 300 1234567
+- **Email**: hamza.z9912@gmail.com
+- **Phone**: +923150604307
+- **Location**: Lahore, Pakistan
+- **LinkedIn**: [linkedin.com/in/hamza-zafar](https://linkedin.com/in/hamza-zafar)
+- **GitHub**: [github.com/hamza-zafar](https://github.com/hamza-zafar)
+- **WhatsApp**: [+923150604307](https://wa.me/923150604307)
 
 ## 🙏 Acknowledgments
 

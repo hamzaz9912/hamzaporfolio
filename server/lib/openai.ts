@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 
 export const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.OPENAI_API_KEY || 'your_openai_api_key_here',
 });
 
 export async function getChatResponse(message: string, conversationHistory: any[] = []) {

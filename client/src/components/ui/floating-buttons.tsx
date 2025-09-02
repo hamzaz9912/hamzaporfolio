@@ -23,21 +23,21 @@ export default function FloatingButtons() {
   const socialLinks = [
     {
       name: "WhatsApp",
-      url: "https://wa.me/923001234567",
+      url: "https://wa.me/923150604307",
       icon: SiWhatsapp,
       color: "from-green-500 to-green-600",
       hoverColor: "hover:shadow-green-500/25"
     },
     {
       name: "LinkedIn", 
-      url: "https://linkedin.com/in/muhammad-hamza",
+      url: "https://linkedin.com/in/hamza-zafar",
       icon: SiLinkedin,
       color: "from-blue-600 to-blue-700", 
       hoverColor: "hover:shadow-blue-500/25"
     },
     {
       name: "GitHub",
-      url: "https://github.com/muhammad-hamza",
+      url: "https://github.com/hamza-zafar",
       icon: SiGithub,
       color: "from-gray-700 to-gray-800 dark:from-gray-600 dark:to-gray-700",
       hoverColor: "hover:shadow-gray-500/25"

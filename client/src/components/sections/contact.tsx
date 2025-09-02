@@ -71,7 +71,7 @@ export default function Contact() {
                   <Mail className="text-2xl text-white mr-4" />
                   <div>
                     <div className="text-white font-semibold">Email</div>
-                    <div className="text-white/80">muhammad.hamza@example.com</div>
+                    <div className="text-white/80">hamza.z9912@gmail.com</div>
                   </div>
                 </div>
                 
@@ -79,7 +79,7 @@ export default function Contact() {
                   <Phone className="text-2xl text-white mr-4" />
                   <div>
                     <div className="text-white font-semibold">Phone</div>
-                    <div className="text-white/80">+92 300 1234567</div>
+                    <div className="text-white/80">+923150604307</div>
                   </div>
                 </div>
                 
@@ -87,7 +87,7 @@ export default function Contact() {
                   <MapPin className="text-2xl text-white mr-4" />
                   <div>
                     <div className="text-white font-semibold">Location</div>
-                    <div className="text-white/80">Karachi, Pakistan</div>
+                    <div className="text-white/80">Lahore, Pakistan</div>
                   </div>
                 </div>
               </div>

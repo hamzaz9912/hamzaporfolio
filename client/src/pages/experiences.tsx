@@ -27,84 +27,111 @@ export default function Experiences() {
   const experiences: Experience[] = [
     {
       id: 1,
-      company: "TechCorp Solutions",
-      position: "Senior MERN Stack Developer",
-      duration: "Jan 2023 - Present",
-      location: "Karachi, Pakistan",
+      company: "Built in Logix",
+      position: "Software Engineer",
+      duration: "2023 - Present",
+      location: "Lahore, Pakistan",
       type: "Full-time",
-      description: "Leading full-stack development projects using modern MERN stack technologies, mentoring junior developers, and architecting scalable web applications for enterprise clients.",
+      description: "Currently working as a Software Engineer, leading full-stack development projects and mentoring junior developers. Progressed from Junior Developer to Associate Developer and now Software Engineer.",
       responsibilities: [
-        "Developed and maintained 15+ enterprise-level web applications",
-        "Led a team of 5 developers in agile development processes",
-        "Implemented CI/CD pipelines reducing deployment time by 60%",
+        "Developed and maintained 20+ enterprise-level web applications",
+        "Led a team of developers in agile development processes",
+        "Implemented CI/CD pipelines and DevOps practices",
         "Collaborated with product managers and designers to deliver user-centric solutions",
         "Conducted code reviews and mentored junior developers"
       ],
-      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "TypeScript", "AWS", "Docker", "Redis"],
+      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "TypeScript", "Next.js", "PostgreSQL", "AWS"],
       achievements: [
-        "Increased application performance by 40% through optimization",
-        "Successfully delivered 8 projects ahead of schedule",
-        "Reduced bug reports by 50% through improved testing practices",
-        "Implemented microservices architecture for better scalability"
+        "Promoted from Junior to Associate to Software Engineer",
+        "Successfully delivered 15+ projects ahead of schedule",
+        "Reduced bug reports by 45% through improved testing practices",
+        "Implemented scalable architecture for high-traffic applications"
       ],
-      companySize: "500-1000 employees",
+      companySize: "50-200 employees",
       industry: "Software Development",
       logo: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=100&h=100&fit=crop&crop=center",
-      website: "https://techcorp-solutions.com"
+      website: "https://builtinlogix.com"
     },
     {
       id: 2,
-      company: "Digital Innovation Hub",
-      position: "Full Stack Developer",
-      duration: "Mar 2022 - Dec 2022",
+      company: "PSEB Bootcamp",
+      position: "Full Stack Development Trainee",
+      duration: "2022 - 2023",
       location: "Lahore, Pakistan",
-      type: "Full-time",
-      description: "Specialized in developing innovative web solutions for startups and SMEs, focusing on rapid prototyping and MVP development using MERN stack technologies.",
+      type: "Bootcamp",
+      description: "Intensive full-stack development bootcamp focusing on modern web technologies and industry best practices. Gained comprehensive knowledge in MERN stack development.",
       responsibilities: [
-        "Built 12+ MVP applications for startup clients",
-        "Integrated third-party APIs and payment gateways",
-        "Optimized database queries and application performance",
-        "Collaborated with UI/UX designers for pixel-perfect implementations",
-        "Provided technical consultation to clients"
+        "Completed intensive training in MERN stack technologies",
+        "Built multiple full-stack applications as capstone projects",
+        "Participated in group coding challenges and hackathons",
+        "Learned industry best practices and coding standards",
+        "Collaborated on team projects using Agile methodologies"
       ],
-      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "Stripe API", "Socket.io", "Firebase"],
+      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "JavaScript", "HTML5", "CSS3", "Git"],
       achievements: [
-        "Delivered 95% of projects within budget and timeline",
-        "Increased client satisfaction scores to 4.8/5",
-        "Reduced development time by 30% using reusable components",
-        "Successfully launched 8 startup products"
+        "Graduated as top performer in the bootcamp",
+        "Built 5+ full-stack applications from scratch",
+        "Won first place in final project presentation",
+        "Mentored fellow bootcamp participants"
       ],
-      companySize: "50-200 employees",
-      industry: "Digital Agency",
-      logo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=100&h=100&fit=crop&crop=center",
-      website: "https://digital-innovation-hub.com"
+      companySize: "Educational Program",
+      industry: "Education/Training",
+      logo: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop&crop=center",
+      website: "https://pseb.punjab.gov.pk"
     },
     {
       id: 3,
-      company: "StartupLab Pakistan",
-      position: "Junior MERN Developer",
-      duration: "Jun 2021 - Feb 2022",
-      location: "Islamabad, Pakistan",
-      type: "Full-time",
-      description: "Started my professional journey as a junior developer, working on various client projects and learning industry best practices while contributing to innovative web solutions.",
+      company: "Bravin Tech",
+      position: "MERN Stack Intern",
+      duration: "2022",
+      location: "Lahore, Pakistan",
+      type: "Internship",
+      description: "Internship focused on MERN stack development, working on real client projects and learning modern web development practices under senior developer guidance.",
       responsibilities: [
-        "Developed responsive web applications using React.js",
-        "Created RESTful APIs using Node.js and Express.js",
-        "Implemented user authentication and authorization systems",
-        "Wrote unit tests and participated in code reviews",
-        "Collaborated in agile development environment"
+        "Developed web applications using MERN stack technologies",
+        "Assisted in building RESTful APIs and database design",
+        "Implemented responsive user interfaces with React.js",
+        "Participated in code reviews and team meetings",
+        "Collaborated on client projects under supervision"
       ],
-      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
+      technologies: ["React.js", "Node.js", "MongoDB", "Express.js", "JavaScript", "Bootstrap", "Material-UI"],
       achievements: [
-        "Completed 20+ feature implementations successfully",
-        "Received 'Rising Star' award in first 6 months",
-        "Contributed to 5 successful product launches",
-        "Achieved 98% code review approval rate"
+        "Successfully completed all assigned projects",
+        "Received excellent feedback from supervisors",
+        "Contributed to 3 live client applications",
+        "Extended internship due to outstanding performance"
       ],
       companySize: "10-50 employees",
-      industry: "Startup Incubator",
+      industry: "Software Development",
+      logo: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=100&h=100&fit=crop&crop=center",
+      website: "https://bravintech.com"
+    },
+    {
+      id: 4,
+      company: "Kodex Tech",
+      position: "React Native Intern",
+      duration: "2021 - 2022",
+      location: "Lahore, Pakistan",
+      type: "Internship",
+      description: "First professional experience as a React Native intern, focusing on mobile app development and learning the fundamentals of mobile application architecture.",
+      responsibilities: [
+        "Developed mobile applications using React Native",
+        "Implemented UI components and navigation systems",
+        "Integrated APIs and third-party libraries",
+        "Participated in app testing and debugging",
+        "Learned mobile development best practices"
+      ],
+      technologies: ["React Native", "JavaScript", "Redux", "Firebase", "REST APIs", "Android Studio", "Xcode"],
+      achievements: [
+        "Successfully delivered first mobile application",
+        "Gained foundation in mobile development",
+        "Completed internship with commendation",
+        "Transitioned knowledge to web development"
+      ],
+      companySize: "10-50 employees",
+      industry: "Mobile App Development",
       logo: "https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=100&h=100&fit=crop&crop=center",
-      website: "https://startuplab-pakistan.com"
+      website: "https://kodextech.com"
     }
   ];
 
@@ -291,7 +318,7 @@ export default function Experiences() {
           
           <div className="flex justify-center space-x-8">
             <a
-              href="https://linkedin.com/in/muhammad-hamza"
+              href="https://linkedin.com/in/hamza-zafar"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative"
@@ -306,7 +333,7 @@ export default function Experiences() {
             </a>
             
             <a
-              href="https://github.com/muhammad-hamza"
+              href="https://github.com/hamza-zafar"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative"
@@ -321,7 +348,7 @@ export default function Experiences() {
             </a>
             
             <a
-              href="https://wa.me/923001234567"
+              href="https://wa.me/923150604307"
               target="_blank"
               rel="noopener noreferrer"
               className="group relative"
