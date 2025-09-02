@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -444,5 +444,120 @@
 
   .bounce-slow {
     animation: bounce 3s infinite;
+  }
+
+  /* New coding-themed animations */
+  .animate-gradient-x {
+    background-size: 400% 400%;
+    animation: gradient-x 3s ease infinite;
+  }
+
+  .animate-code-rain {
+    animation: code-rain 2s linear infinite;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  .animate-float-fast {
+    animation: float 1.5s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes gradient-x {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes code-rain {
+    0% {
+      transform: translateY(-100vh);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    to {
+      box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.4);
+    }
+  }
+
+  /* Font family updates */
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+  }
+
+  /* Dark mode optimizations */
+  .dark .floating-element {
+    backdrop-filter: blur(10px);
+  }
+
+  .dark .gradient-bg {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #1e293b 75%, #0f172a 100%);
+  }
+
+  /* Matrix effect */
+  .matrix-rain {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .matrix-rain::before {
+    content: '01011010 01110101 01100011 01101011';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    color: #00ff41;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    opacity: 0.3;
+    animation: matrix-fall 10s linear infinite;
+  }
+
+  @keyframes matrix-fall {
+    0% {
+      top: -100%;
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.3;
+    }
+    90% {
+      opacity: 0.3;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
   }
 }

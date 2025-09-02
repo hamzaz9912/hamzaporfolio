@@ -1,8 +1,11 @@
 import { SiWhatsapp, SiLinkedin, SiGithub } from "react-icons/si";
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MessageCircle, X } from "lucide-react";
 
 export default function FloatingButtons() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,54 +20,119 @@ export default function FloatingButtons() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const socialLinks = [
+    {
+      name: "WhatsApp",
+      url: "https://wa.me/923001234567",
+      icon: SiWhatsapp,
+      color: "from-green-500 to-green-600",
+      hoverColor: "hover:shadow-green-500/25"
+    },
+    {
+      name: "LinkedIn", 
+      url: "https://linkedin.com/in/muhammad-hamza",
+      icon: SiLinkedin,
+      color: "from-blue-600 to-blue-700", 
+      hoverColor: "hover:shadow-blue-500/25"
+    },
+    {
+      name: "GitHub",
+      url: "https://github.com/muhammad-hamza",
+      icon: SiGithub,
+      color: "from-gray-700 to-gray-800 dark:from-gray-600 dark:to-gray-700",
+      hoverColor: "hover:shadow-gray-500/25"
+    }
+  ];
+
   return (
-    <div className={`fixed bottom-6 right-6 flex flex-col space-y-4 z-50 transition-all duration-500 ${
-      isVisible ? 'opacity-100 transform translate-x-0' : 'opacity-0 transform translate-x-20'
-    }`}>
-      {/* WhatsApp Button */}
-      <a
-        href="https://wa.me/923001234567"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="whatsapp-btn text-white p-4 rounded-full shadow-lg transform hover:scale-110 hover:rotate-12 transition-all duration-300 animate-float group relative overflow-hidden"
-        style={{ animationDelay: '0.1s' }}
-        data-testid="link-whatsapp"
-      >
-        <div className="absolute inset-0 bg-white/20 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300"></div>
-        <SiWhatsapp className="text-2xl relative z-10 group-hover:animate-pulse" />
-        <div className="absolute -top-2 -right-2 w-3 h-3 bg-red-500 rounded-full animate-ping"></div>
-      </a>
-      
-      {/* LinkedIn Button */}
-      <a
-        href="https://linkedin.com/in/muhammad-hamza"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="linkedin-btn text-white p-4 rounded-full shadow-lg transform hover:scale-110 hover:rotate-12 transition-all duration-300 animate-float group relative overflow-hidden"
-        style={{ animationDelay: '0.2s' }}
-        data-testid="link-linkedin"
-      >
-        <div className="absolute inset-0 bg-white/20 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300"></div>
-        <SiLinkedin className="text-2xl relative z-10 group-hover:animate-pulse" />
-      </a>
-      
-      {/* GitHub Button */}
-      <a
-        href="https://github.com/muhammad-hamza"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="github-btn text-white p-4 rounded-full shadow-lg transform hover:scale-110 hover:rotate-12 transition-all duration-300 animate-float group relative overflow-hidden"
-        style={{ animationDelay: '0.3s' }}
-        data-testid="link-github"
-      >
-        <div className="absolute inset-0 bg-white/20 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300"></div>
-        <SiGithub className="text-2xl relative z-10 group-hover:animate-spin-slow" />
-      </a>
-      
-      {/* Contact Label */}
-      <div className="bg-gray-800/90 text-white px-3 py-2 rounded-lg text-sm font-medium backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 absolute right-20 top-1/2 transform -translate-y-1/2 whitespace-nowrap">
-        Let's Connect!
-      </div>
-    </div>
+    <AnimatePresence>
+      {isVisible && (
+        <motion.div
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 100 }}
+          className="fixed bottom-6 right-6 z-50"
+        >
+          {/* Main Toggle Button */}
+          <motion.button
+            onClick={() => setIsDrawerOpen(!isDrawerOpen)}
+            className="bg-gradient-to-r from-purple-500 to-cyan-500 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 mb-3 relative"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            data-testid="social-drawer-toggle"
+          >
+            <motion.div
+              animate={{ rotate: isDrawerOpen ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+            >
+              {isDrawerOpen ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
+            </motion.div>
+            {!isDrawerOpen && (
+              <motion.div
+                className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"
+                animate={{ scale: [1, 1.3, 1] }}
+                transition={{ repeat: Infinity, duration: 2 }}
+              />
+            )}
+          </motion.button>
+
+          {/* Social Media Drawer */}
+          <AnimatePresence>
+            {isDrawerOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.8, y: 20 }}
+                className="flex flex-col space-y-2"
+              >
+                {socialLinks.map((link, index) => {
+                  const IconComponent = link.icon;
+                  return (
+                    <motion.a
+                      key={link.name}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={{ opacity: 0, x: 50 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.1 }}
+                      className={`bg-gradient-to-r ${link.color} text-white p-2.5 rounded-full shadow-lg ${link.hoverColor} hover:shadow-xl transform hover:scale-105 transition-all duration-200 group relative overflow-hidden`}
+                      whileHover={{ rotate: [0, -10, 10, 0] }}
+                      data-testid={`link-${link.name.toLowerCase()}`}
+                    >
+                      <IconComponent className="text-lg relative z-10" />
+                      
+                      {/* Tooltip */}
+                      <motion.div
+                        initial={{ opacity: 0, x: 10 }}
+                        whileHover={{ opacity: 1, x: 0 }}
+                        className="absolute right-full mr-3 top-1/2 transform -translate-y-1/2 bg-gray-900 text-white px-3 py-1 rounded-lg text-sm font-medium whitespace-nowrap pointer-events-none"
+                      >
+                        {link.name}
+                        <div className="absolute left-full top-1/2 transform -translate-y-1/2 border-4 border-transparent border-l-gray-900"></div>
+                      </motion.div>
+
+                      {/* Ripple effect */}
+                      <div className="absolute inset-0 bg-white/20 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </motion.a>
+                  );
+                })}
+
+                {/* Contact Info */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="bg-gray-900/90 dark:bg-gray-800/90 text-white px-4 py-3 rounded-xl text-sm backdrop-blur-sm border border-gray-700"
+                >
+                  <p className="font-semibold text-cyan-400 mb-1">Let's Connect!</p>
+                  <p className="text-gray-300">Available for projects & collaborations</p>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

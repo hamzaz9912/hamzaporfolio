@@ -5,10 +5,10 @@ A modern, animated portfolio website built with React, TypeScript, and Tailwind 
 ## 🚀 Features
 
 - **Modern Design**: Responsive design with smooth animations and transitions
-- **Interactive AI Chatbot**: Get instant answers about skills, projects, and experience
+- **Enhanced AI Chatbot**: Intelligent responses with suggestions and contextual help
 - **Project Sliders**: Organized by technology categories (MERN, AI, Web3, Mobile)
 - **Experience Timeline**: Detailed professional experience with company information
-- **Dark Mode Support**: Toggle between light and dark themes
+- **Complete Dark Mode**: System preference detection with manual toggle
 - **Social Integration**: Direct links to LinkedIn, GitHub, and WhatsApp
 - **Performance Optimized**: Fast loading with modern web technologies
 
@@ -111,18 +111,20 @@ Customize AI chatbot responses in:
 ## 📱 Features Overview
 
 ### Home Page
-- Animated hero section with typewriter effect
+- Animated hero section with rotating job titles
 - About section with statistics
 - Skills showcase with progress indicators
 - Project sliders by technology category
 - Contact form with validation
-- Floating social media buttons
+- Animated social media drawer
 
-### Experience Page
-- Professional timeline with expandable details
-- Company information and achievements
-- Technology stack for each role
-- Social media integration
+### Individual Pages
+- **About**: Personal story, journey timeline, and values
+- **Skills**: Technical expertise with animated progress bars
+- **Projects**: Detailed portfolio showcase with live demos
+- **Contact**: Professional contact form and service pricing
+- **Tech News**: AI-curated technology news and trends
+- **Experience**: Professional timeline with company details
 
 ### Interactive Elements
 - Smooth scroll animations
