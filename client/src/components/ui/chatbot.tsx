@@ -73,10 +73,38 @@ export default function Chatbot() {
       return data.response;
     } catch (error) {
       console.error('Chat error:', error);
-      return "🤖 I'm having trouble connecting to my AI brain right now, but I can tell you that Muhammad Hamza is a skilled MERN stack developer with expertise in React, Node.js, mobile development, and AI integration. Feel free to explore his portfolio or contact him directly!";
+      // Smart fallback responses based on user input
+      return getSmartFallbackResponse(userMessage);
     } finally {
       setIsTyping(false);
     }
+  };
+
+  const getSmartFallbackResponse = (userMessage: string): string => {
+    const messageLower = userMessage.toLowerCase();
+    
+    if (messageLower.includes('experience') || messageLower.includes('work')) {
+      return "💼 Muhammad Hamza has 3+ years of experience as a Full Stack Developer specializing in MERN stack (MongoDB, Express.js, React.js, Node.js). He's worked on various projects including e-commerce platforms, real-time chat applications, and AI-powered web solutions.";
+    }
+    
+    if (messageLower.includes('project') || messageLower.includes('portfolio')) {
+      return "🚀 Hamza has built impressive projects including:\n\n• E-commerce platforms with payment integration\n• Real-time chat applications using WebSocket\n• AI-powered recommendation systems\n• Mobile apps with React Native\n• Web3 and blockchain applications\n\nCheck out his Projects section for detailed case studies!";
+    }
+    
+    if (messageLower.includes('skill') || messageLower.includes('technology') || messageLower.includes('tech')) {
+      return "🛠️ Muhammad Hamza's technical expertise includes:\n\n• Frontend: React.js, TypeScript, Tailwind CSS, Next.js\n• Backend: Node.js, Express.js, MongoDB, PostgreSQL\n• Mobile: React Native, Expo\n• AI/ML: OpenAI integration, TensorFlow.js\n• Web3: Ethereum, Smart Contracts, Solidity\n• DevOps: Docker, AWS, Vercel, Git";
+    }
+    
+    if (messageLower.includes('contact') || messageLower.includes('hire') || messageLower.includes('collaborate')) {
+      return "📞 Ready to collaborate? You can reach Muhammad Hamza through:\n\n• Email: Contact form on this website\n• LinkedIn: Professional networking\n• GitHub: Check out his code repositories\n\nHe's always excited about new opportunities and interesting projects!";
+    }
+    
+    if (messageLower.includes('education') || messageLower.includes('background')) {
+      return "🎓 Muhammad Hamza is a passionate self-taught developer who continuously learns new technologies. He stays updated with the latest trends in web development, AI, and blockchain technology through hands-on projects and continuous learning.";
+    }
+    
+    // Default fallback
+    return "🤖 I'm currently offline, but I'd love to help you learn about Muhammad Hamza! He's a skilled MERN stack developer with expertise in React, Node.js, mobile development, and AI integration. Try asking about his projects, skills, or experience, or feel free to explore his portfolio directly!";
   };
 
   const handleSendMessage = async () => {
@@ -172,7 +200,7 @@ export default function Chatbot() {
             initial={{ scale: 0.8, opacity: 0, y: 50 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.8, opacity: 0, y: 50 }}
-            className="fixed bottom-6 left-6 w-80 sm:w-96 h-[32rem] bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl z-50 border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
+            className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto w-auto sm:w-96 h-[32rem] max-w-md bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl rounded-3xl shadow-2xl z-50 border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
           >
         {/* Header */}
         <div className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 text-white p-5 rounded-t-3xl flex items-center justify-between relative overflow-hidden">

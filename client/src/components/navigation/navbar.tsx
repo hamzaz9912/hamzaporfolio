@@ -74,22 +74,37 @@ export default function Navbar() {
               </motion.div>
             </motion.div>
             <div className="hidden sm:flex flex-col">
-              <span className="text-xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-transparent">
+              <motion.span 
+                className="text-xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-transparent"
+                animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                style={{ backgroundSize: "200%" }}
+              >
                 Muhammad Hamza
-              </span>
-              <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">
+              </motion.span>
+              <motion.span 
+                className="text-xs text-gray-500 dark:text-gray-400 font-medium"
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+              >
                 Full Stack Developer
-              </span>
+              </motion.span>
             </div>
             <div className="flex sm:hidden flex-col">
-              <span className="text-lg font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-transparent">
+              <motion.span 
+                className="text-lg font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-700 bg-clip-text text-transparent"
+                animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                style={{ backgroundSize: "200%" }}
+              >
                 MH
-              </span>
+              </motion.span>
             </div>
           </motion.div>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden lg:flex items-center space-x-1">
             {navItems.map((item, index) => {
               const isActive = location === item.href;
               return (
@@ -169,7 +184,7 @@ export default function Navbar() {
           </div>
           
           {/* Mobile Actions */}
-          <div className="md:hidden flex items-center space-x-2">
+          <div className="lg:hidden flex items-center space-x-2">
             {/* Mobile Theme Toggle */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -235,7 +250,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden overflow-hidden"
+              className="lg:hidden overflow-hidden"
             >
               <motion.div className="py-4 space-y-2 bg-white/50 dark:bg-gray-900/50 backdrop-blur-lg rounded-2xl mt-4 border border-gray-200/50 dark:border-gray-700/50">
                 {navItems.map((item, index) => {
