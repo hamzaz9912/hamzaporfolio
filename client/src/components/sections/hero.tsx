@@ -63,7 +63,7 @@ export default function Hero() {
         setTimeout(() => {
           isDeleting = true;
           typeText();
-        }, 3000);
+        }, 5000);
       } else if (isDeleting && index > 0) {
         setDisplayedText(currentText.slice(0, index - 1));
         index--;
@@ -234,6 +234,18 @@ export default function Hero() {
                       </div>
                       
                       {/* Content */}
+                       <div>
+
+                         <h3 className="text-ellipsis  font-bold text-xl text-red-50 mb-2">
+                           
+                           {
+                          
+                           }
+                            </h3>
+
+
+          
+                       </div>
                       <div>
                         <h3 className="text-3xl font-bold text-white mb-2">
                           {currentSlideData.title}

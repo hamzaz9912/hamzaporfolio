@@ -42,6 +42,18 @@ export default function Projects() {
   const aiProjects = [
     {
       id: 4,
+      title: "Pakistan Stock Exchange Predictor",
+      description: "Advanced AI-powered stock market prediction platform for Pakistan Stock Exchange (PSX) with 87% prediction accuracy. Features real-time data analysis, technical indicators, sentiment analysis, and portfolio optimization using machine learning algorithms including LSTM, Random Forest, and ensemble methods.",
+      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      technologies: ["Python", "TensorFlow", "Scikit-learn", "React", "Node.js", "MongoDB", "LSTM", "Random Forest"],
+      category: "AI Integration",
+      featured: true,
+      rating: 5,
+      githubUrl: "https://github.com/muhammad-hamza/psx-predictor",
+      demoUrl: "https://psxlive.streamlit.app/"
+    },
+    {
+      id: 5,
       title: "AI-Powered Content Generator",
       description: "Intelligent content generation platform using OpenAI GPT models for creating blog posts, social media content, and marketing copy with custom templates and AI optimization.",
       image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
@@ -53,7 +65,7 @@ export default function Projects() {
       demoUrl: "https://ai-content-gen.vercel.app"
     },
     {
-      id: 5,
+      id: 6,
       title: "Smart Image Analysis Platform",
       description: "AI-driven image analysis tool with object detection, facial recognition, and automated tagging. Features real-time processing and detailed analytics dashboard.",
       image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
@@ -102,7 +114,7 @@ export default function Projects() {
       featured: true,
       rating: 5,
       githubUrl: "https://github.com/muhammad-hamza/buscount-app",
-      demoUrl: "https://play.google.com/store/apps/buscount"
+      demoUrl: "https://www.buswhere.com/"
     }
   ];
 

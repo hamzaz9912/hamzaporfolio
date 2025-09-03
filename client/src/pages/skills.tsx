@@ -41,8 +41,6 @@ export default function Skills() {
       skills: [
         { name: "React Native", level: 88, icon: "📱" },
         { name: "Expo", level: 85, icon: "🔧" },
-        { name: "iOS Development", level: 70, icon: "🍎" },
-        { name: "Android Development", level: 75, icon: "🤖" },
         { name: "Firebase", level: 80, icon: "🔥" },
         { name: "Push Notifications", level: 85, icon: "🔔" }
       ]

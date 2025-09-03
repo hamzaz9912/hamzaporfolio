@@ -4,58 +4,71 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
+import axios from "axios";
 import Navbar from "@/components/navigation/navbar";
 import Footer from "@/components/sections/footer";
 import FloatingButtons from "@/components/ui/floating-buttons";
 import BackToTop from "@/components/ui/back-to-top";
 import Chatbot from "@/components/ui/chatbot";
 
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: ""
-  });
+   const [formData, setFormData] = useState({
+     name: "",
+     email: "",
+     subject: "",
+     message: ""
+   });
+   const [isSubmitting, setIsSubmitting] = useState(false);
+   const [submitMessage, setSubmitMessage] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", formData);
-    // Reset form
-    setFormData({ name: "", email: "", subject: "", message: "" });
-  };
+   const handleSubmit = async (e: React.FormEvent) => {
+     e.preventDefault();
+     setIsSubmitting(true);
+     setSubmitMessage("");
 
-  const contactInfo = [
-    {
-      icon: Mail,
-      title: "Email",
-      value: "hamza.dev@example.com",
-      link: "mailto:hamza.dev@example.com",
-      description: "Drop me a line anytime"
-    },
-    {
-      icon: Phone,
-      title: "WhatsApp",
-      value: "+92 300 1234567",
-      link: "https://wa.me/923001234567",
-      description: "Quick chat on WhatsApp"
-    },
-    {
-      icon: MapPin,
-      title: "Location",
-      value: "Karachi, Pakistan",
-      link: "#",
-      description: "Available for remote work globally"
-    },
-    {
-      icon: Calendar,
-      title: "Response Time",
-      value: "Within 24 hours",
-      link: "#",
-      description: "Usually much faster!"
-    }
-  ];
+     try {
+       const response = await axios.post('/api/contact', formData);
+       setSubmitMessage(response.data.message || "Message sent successfully!");
+       setFormData({ name: "", email: "", subject: "", message: "" });
+     } catch (error: any) {
+       console.error("Error sending message:", error);
+       setSubmitMessage(error.response?.data?.error || "Failed to send message. Please try again.");
+     } finally {
+       setIsSubmitting(false);
+     }
+   };
+
+const contactInfo = [
+  {
+    icon: Mail,
+    title: "Email",
+    value: "hamza.z9912@gmail.com",
+    link: "mailto:hamza.z9912@gmail.com",
+    description: "Drop me a line anytime"
+  },
+  {
+    icon: Phone,
+    title: "WhatsApp",
+    value: "+92 3150604307",
+    link: "https://wa.me/923150604307",
+    description: "Quick chat on WhatsApp"
+  },
+  {
+    icon: MapPin,
+    title: "Location",
+    value: "Lahore, Pakistan",
+    link: "#",
+    description: "Available for remote work globally"
+  },
+  {
+    icon: Calendar,
+    title: "Response Time",
+    value: "Within 24 hours",
+    link: "#",
+    description: "Usually much faster!"
+  }
+];
 
   const services = [
     {
@@ -143,15 +156,26 @@ export default function Contact() {
                     required
                   />
                 </div>
-                <Button 
-                  type="submit" 
+                <Button
+                  type="submit"
                   className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
                   size="lg"
+                  disabled={isSubmitting}
                 >
                   <Send className="w-4 h-4 mr-2" />
-                  Send Message
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
+
+              {submitMessage && (
+                <div className={`mt-4 p-4 rounded-lg ${
+                  submitMessage.includes("successfully")
+                    ? "bg-green-50 text-green-800 border border-green-200"
+                    : "bg-red-50 text-red-800 border border-red-200"
+                }`}>
+                  {submitMessage}
+                </div>
+              )}
             </motion.div>
 
             {/* Contact Info */}
@@ -168,8 +192,16 @@ export default function Contact() {
                     <motion.a
                       key={index}
                       href={info.link}
-                      target={info.link.startsWith('http') ? '_blank' : undefined}
-                      rel={info.link.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      target={
+                        info.link.startsWith("http") || info.link.startsWith("mailto")
+                          ? "_blank"
+                          : undefined
+                      }
+                      rel={
+                        info.link.startsWith("http") || info.link.startsWith("mailto")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       className="flex items-start p-4 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-shadow group cursor-pointer"
                       whileHover={{ scale: 1.02 }}
                     >
@@ -177,7 +209,9 @@ export default function Contact() {
                         <info.icon className="w-5 h-5" />
                       </div>
                       <div>
-                        <h3 className="font-semibold group-hover:text-blue-600 transition-colors">{info.title}</h3>
+                        <h3 className="font-semibold group-hover:text-blue-600 transition-colors">
+                          {info.title}
+                        </h3>
                         <p className="text-muted-foreground">{info.value}</p>
                         <p className="text-sm text-muted-foreground">{info.description}</p>
                       </div>
@@ -190,21 +224,26 @@ export default function Contact() {
               <div>
                 <h3 className="text-xl font-bold mb-4">Quick Actions</h3>
                 <div className="space-y-3">
-                  <Button 
-                    asChild
-                    className="w-full bg-green-600 hover:bg-green-700 text-white"
-                  >
-                    <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="w-4 h-4 mr-2" />
-                      WhatsApp Chat
-                    </a>
-                  </Button>
+                 <Button 
+  asChild
+  className="w-full bg-green-600 hover:bg-green-700 text-white"
+>
+  <a
+    href="https://wa.me/923150604307?text=Hi%2C%20I%20have%20a%20question%20about%20your%20services"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <MessageCircle className="w-4 h-4 mr-2" />
+    WhatsApp Chat
+  </a>
+</Button>
+
                   <Button 
                     asChild
                     variant="outline"
                     className="w-full"
                   >
-                    <a href="mailto:hamza.dev@example.com">
+                    <a href="mailto:hamza.z9912@gmail.com">
                       <Mail className="w-4 h-4 mr-2" />
                       Send Email
                     </a>
