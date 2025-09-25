@@ -1,7 +1,9 @@
 import { SiReact, SiJavascript, SiHtml5, SiCss3, SiNodedotjs, SiExpress, SiMongodb, SiMysql, SiGit, SiAmazon, SiDocker } from "react-icons/si";
 import { Smartphone } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Skills() {
+  const { t } = useTranslation();
   const skills = [
     { icon: SiReact, name: "React.js", color: "text-blue-500", level: 95 },
     { icon: SiJavascript, name: "JavaScript", color: "text-yellow-500", level: 90 },
@@ -23,7 +25,7 @@ export default function Skills() {
         <div className="scroll-animate">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-6 text-foreground animate-slideUp">
-              Technical Skills
+              {t('skills.title')}
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full animate-scaleIn"></div>
           </div>
@@ -31,11 +33,10 @@ export default function Skills() {
           {/* MERN Stack Highlight */}
           <div className="text-center mb-12 animate-fadeIn">
             <div className="inline-block bg-gradient-to-r from-primary to-accent p-6 rounded-2xl mb-6">
-              <h3 className="text-2xl font-semibold text-white">MERN Stack Specialist</h3>
+              <h3 className="text-2xl font-semibold text-white">{t('skills.mernTitle')}</h3>
             </div>
             <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-              Expert in MongoDB, Express.js, React.js, and Node.js with hands-on experience 
-              building full-stack applications from concept to deployment.
+              {t('skills.mernDescription')}
             </p>
           </div>
 
@@ -87,15 +88,15 @@ export default function Skills() {
           <div className="flex justify-center mt-16 space-x-8">
             <div className="text-center animate-slideInLeft">
               <div className="text-3xl font-bold text-primary mb-2">12+</div>
-              <div className="text-muted-foreground">Technologies</div>
+              <div className="text-muted-foreground">{t('skills.stats.technologies')}</div>
             </div>
             <div className="text-center animate-scaleIn">
               <div className="text-3xl font-bold text-accent mb-2">3+</div>
-              <div className="text-muted-foreground">Years Experience</div>
+              <div className="text-muted-foreground">{t('skills.stats.experience')}</div>
             </div>
             <div className="text-center animate-slideInRight">
               <div className="text-3xl font-bold text-primary mb-2">50+</div>
-              <div className="text-muted-foreground">Projects Built</div>
+              <div className="text-muted-foreground">{t('skills.stats.projects')}</div>
             </div>
           </div>
         </div>

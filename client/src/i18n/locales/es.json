@@ -1,0 +1,164 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "skills": "Habilidades",
+    "projects": "Proyectos",
+    "contact": "Contacto",
+    "techNews": "Noticias Tech",
+    "experiences": "Experiencia"
+  },
+  "hero": {
+    "greeting": "Hola, soy",
+    "name": "Muhammad Hamza",
+    "title": "Desarrollador Full Stack",
+    "description": "3+ años de experiencia creando aplicaciones web escalables y modernas con stack MERN e integración de IA",
+    "downloadResume": "Descargar Currículum",
+    "viewWork": "Ver mi trabajo",
+    "roles": [
+      "Desarrollador MERN Stack",
+      "Ingeniero Full Stack",
+      "Desarrollador React Native",
+      "Experto en Integración IA"
+    ],
+    "slides": [
+      {
+        "title": "3+ Años de Experiencia",
+        "subtitle": "De React Native a Full Stack",
+        "description": "Viaje desde pasante en Kodex Tech hasta Ingeniero de Software en Built in Logix",
+        "stats": ["20+ Proyectos", "4 Empresas", "Experto MERN Stack"]
+      },
+      {
+        "title": "Soluciones Impulsadas por IA",
+        "subtitle": "Aplicaciones Web Modernas",
+        "description": "Especializado en chatbots inteligentes e integración de IA para experiencias de usuario mejoradas",
+        "stats": ["Integración OpenAI", "Chatbots Inteligentes", "UIs Interactivas"]
+      },
+      {
+        "title": "Maestría Full Stack",
+        "subtitle": "Excelencia MERN Stack",
+        "description": "Experto en MongoDB, Express.js, React.js, Node.js con TypeScript y herramientas modernas",
+        "stats": ["React.js", "Node.js", "TypeScript"]
+      }
+    ]
+  },
+  "about": {
+    "title": "Sobre mí",
+    "subtitle": "Conoce más sobre mí",
+    "description": "Soy un desarrollador full-stack apasionado con experiencia en tecnologías web modernas. Me encanta crear aplicaciones fáciles de usar y resolver problemas complejos.",
+    "passionateTitle": "Desarrollador Full-Stack Apasionado",
+    "experience": "Con más de 3 años de experiencia en desarrollo MERN Stack, me especializo en crear aplicaciones web robustas y escalables.",
+    "journey": "Mi viaje comenzó después de graduarme en diciembre de 2021, comenzando como pasante de React Native en Kodex Tech.",
+    "growth": "Desde desarrollo React Native en Kodex Tech hasta experiencia MERN Stack en Bravinn Tech, capacitación PSEB Bootcamp y ahora como Ingeniero de Software en Built in Logix, he evolucionado consistentemente a través de cada rol.",
+    "stats": {
+      "experience": "3+ años",
+      "projects": "50+",
+      "technologies": "15+",
+      "satisfaction": "100%"
+    },
+    "statsLabels": {
+      "experience": "Experiencia",
+      "projects": "Proyectos Completados",
+      "technologies": "Tecnologías Dominadas",
+      "satisfaction": "Satisfacción del Cliente"
+    }
+  },
+  "skills": {
+    "title": "Habilidades Técnicas",
+    "subtitle": "Tecnologías con las que trabajo",
+    "mernTitle": "Especialista MERN Stack",
+    "mernDescription": "Experto en MongoDB, Express.js, React.js y Node.js con experiencia práctica creando aplicaciones full-stack desde concepto hasta implementación.",
+    "stats": {
+      "technologies": "12+ Tecnologías",
+      "experience": "3+ Años de Experiencia",
+      "projects": "50+ Proyectos Creados"
+    },
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Base de Datos",
+      "tools": "Herramientas y Tecnologías",
+      "mobile": "Desarrollo Móvil"
+    }
+  },
+  "experiences": {
+    "title": "Experiencia Laboral",
+    "subtitle": "Mi viaje profesional",
+    "current": "Actual",
+    "experiences": [
+      {
+        "company": "Built in Logix",
+        "position": "Ingeniero de Software",
+        "period": "2024 - Presente",
+        "description": "Trabaja como Ingeniero de Software, desarrolla aplicaciones full-stack y lidera proyectos de desarrollo.",
+        "technologies": ["React", "Node.js", "MongoDB", "TypeScript"]
+      },
+      {
+        "company": "Built in Logix",
+        "position": "Desarrollador Asociado",
+        "period": "2023 - 2024",
+        "description": "Comenzó como Desarrollador Asociado, ganó experiencia en desarrollo MERN Stack y gestión de proyectos.",
+        "technologies": ["MERN Stack", "JavaScript", "Git", "Agile"]
+      },
+      {
+        "company": "Pakistan Software Export Board",
+        "position": "Finalización del Curso",
+        "period": "2023",
+        "description": "Completó un curso integral de desarrollo de software que cubre tecnologías modernas y mejores prácticas.",
+        "technologies": ["Desarrollo Full-Stack", "Ingeniería de Software", "Gestión de Proyectos"]
+      },
+      {
+        "company": "Bravinn Tech",
+        "position": "Ingeniero de Software Asociado",
+        "period": "2022 - 2023",
+        "description": "Se unió como Ingeniero de Software Asociado después de 2 meses de pasantía, trabajó en varios proyectos de clientes.",
+        "technologies": ["React Native", "Node.js", "Express.js", "MongoDB"]
+      },
+      {
+        "company": "Kodex Tech",
+        "position": "Desarrollador React Native Pasante",
+        "period": "2022",
+        "description": "Comenzó su carrera profesional como pasante de React Native, aprendió desarrollo de aplicaciones móviles.",
+        "technologies": ["React Native", "JavaScript", "Desarrollo Móvil"]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Proyectos Destacados",
+    "subtitle": "Algunos de mis trabajos recientes",
+    "viewProject": "Ver Proyecto",
+    "viewCode": "Ver Código"
+  },
+  "contact": {
+    "title": "Ponte en Contacto",
+    "subtitle": "Trabajemos juntos",
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "send": "Enviar Mensaje"
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Hamza. Todos los derechos reservados.",
+    "description": "Desarrollador Full-Stack apasionado por crear experiencias web increíbles.",
+    "links": {
+      "home": "Inicio",
+      "about": "Sobre mí",
+      "skills": "Habilidades",
+      "projects": "Proyectos",
+      "contact": "Contacto"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "email": "Correo electrónico"
+    }
+  },
+  "language": {
+    "english": "Inglés",
+    "german": "Alemán",
+    "chinese": "Chino",
+    "arabic": "Árabe",
+    "spanish": "Español"
+  }
+}

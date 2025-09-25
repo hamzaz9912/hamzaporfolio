@@ -1,0 +1,164 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "about": "Über mich",
+    "skills": "Fähigkeiten",
+    "projects": "Projekte",
+    "contact": "Kontakt",
+    "techNews": "Tech-News",
+    "experiences": "Erfahrung"
+  },
+  "hero": {
+    "greeting": "Hallo, ich bin",
+    "name": "Muhammad Hamza",
+    "title": "Full-Stack-Entwickler",
+    "description": "3+ Jahre Erfahrung beim Erstellen skalierbarer, moderner Webanwendungen mit MERN-Stack und KI-Integration",
+    "downloadResume": "Lebenslauf herunterladen",
+    "viewWork": "Meine Arbeit ansehen",
+    "roles": [
+      "MERN-Stack-Entwickler",
+      "Full-Stack-Ingenieur",
+      "React Native Entwickler",
+      "KI-Integrations-Experte"
+    ],
+    "slides": [
+      {
+        "title": "3+ Jahre Erfahrung",
+        "subtitle": "Von React Native zu Full Stack",
+        "description": "Reise vom Kodex Tech Praktikanten zum Software-Ingenieur bei Built in Logix",
+        "stats": ["20+ Projekte", "4 Unternehmen", "MERN-Stack-Experte"]
+      },
+      {
+        "title": "KI-gestützte Lösungen",
+        "subtitle": "Moderne Webanwendungen",
+        "description": "Spezialisiert auf intelligente Chatbots und KI-Integration für verbesserte Benutzererfahrungen",
+        "stats": ["OpenAI Integration", "Intelligente Chatbots", "Interaktive UIs"]
+      },
+      {
+        "title": "Full-Stack-Meisterschaft",
+        "subtitle": "MERN-Stack-Exzellenz",
+        "description": "Experte in MongoDB, Express.js, React.js, Node.js mit TypeScript und modernen Tools",
+        "stats": ["React.js", "Node.js", "TypeScript"]
+      }
+    ]
+  },
+  "about": {
+    "title": "Über mich",
+    "subtitle": "Erfahren Sie mehr über mich",
+    "description": "Ich bin ein leidenschaftlicher Full-Stack-Entwickler mit Expertise in modernen Webtechnologien. Ich liebe es, benutzerfreundliche Anwendungen zu erstellen und komplexe Probleme zu lösen.",
+    "passionateTitle": "Leidenschaftlicher Full-Stack-Entwickler",
+    "experience": "Mit über 3 Jahren Erfahrung in MERN-Stack-Entwicklung spezialisiere ich mich auf die Erstellung robuster, skalierbarer Webanwendungen.",
+    "journey": "Meine Reise begann nach dem Abschluss meines Bachelor-Abschlusses im Dezember 2021, begann als React Native Praktikant bei Kodex Tech.",
+    "growth": "Von React Native Entwicklung bei Kodex Tech zur MERN-Stack-Expertise bei Bravinn Tech, PSEB Bootcamp Training und jetzt als Software Engineer bei Built in Logix, ich habe mich konsequent durch jede Rolle weiterentwickelt.",
+    "stats": {
+      "experience": "3+ Jahre",
+      "projects": "50+",
+      "technologies": "15+",
+      "satisfaction": "100%"
+    },
+    "statsLabels": {
+      "experience": "Erfahrung",
+      "projects": "Abgeschlossene Projekte",
+      "technologies": "Beherrschte Technologien",
+      "satisfaction": "Kundenzufriedenheit"
+    }
+  },
+  "skills": {
+    "title": "Technische Fähigkeiten",
+    "subtitle": "Technologien, mit denen ich arbeite",
+    "mernTitle": "MERN-Stack-Spezialist",
+    "mernDescription": "Experte in MongoDB, Express.js, React.js und Node.js mit praktischer Erfahrung beim Erstellen von Full-Stack-Anwendungen von Konzept bis Bereitstellung.",
+    "stats": {
+      "technologies": "12+ Technologien",
+      "experience": "3+ Jahre Erfahrung",
+      "projects": "50+ Erstellte Projekte"
+    },
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Datenbank",
+      "tools": "Tools & Technologien",
+      "mobile": "Mobile Entwicklung"
+    }
+  },
+  "experiences": {
+    "title": "Berufserfahrung",
+    "subtitle": "Meine berufliche Reise",
+    "current": "Aktuell",
+    "experiences": [
+      {
+        "company": "Built in Logix",
+        "position": "Software-Ingenieur",
+        "period": "2024 - Gegenwart",
+        "description": "Arbeitet als Software-Ingenieur, entwickelt Full-Stack-Anwendungen und leitet Entwicklungsprojekte.",
+        "technologies": ["React", "Node.js", "MongoDB", "TypeScript"]
+      },
+      {
+        "company": "Built in Logix",
+        "position": "Associate Entwickler",
+        "period": "2023 - 2024",
+        "description": "Begann als Associate Entwickler, gewann Erfahrung in MERN-Stack-Entwicklung und Projektmanagement.",
+        "technologies": ["MERN-Stack", "JavaScript", "Git", "Agile"]
+      },
+      {
+        "company": "Pakistan Software Export Board",
+        "position": "Kursabschluss",
+        "period": "2023",
+        "description": "Schloss einen umfassenden Software-Entwicklungskurs ab, der moderne Technologien und Best Practices abdeckt.",
+        "technologies": ["Full-Stack-Entwicklung", "Software-Engineering", "Projektmanagement"]
+      },
+      {
+        "company": "Bravinn Tech",
+        "position": "Associate Software-Ingenieur",
+        "period": "2022 - 2023",
+        "description": "Trat als Associate Software-Ingenieur nach 2 Monaten Praktikum bei, arbeitete an verschiedenen Kundenprojekten.",
+        "technologies": ["React Native", "Node.js", "Express.js", "MongoDB"]
+      },
+      {
+        "company": "Kodex Tech",
+        "position": "React Native Entwickler Praktikant",
+        "period": "2022",
+        "description": "Begann meine berufliche Laufbahn als React Native Praktikant, lernte Mobile-App-Entwicklung.",
+        "technologies": ["React Native", "JavaScript", "Mobile Entwicklung"]
+      }
+    ]
+  },
+  "projects": {
+    "title": "Ausgewählte Projekte",
+    "subtitle": "Einige meiner kürzlich Arbeiten",
+    "viewProject": "Projekt ansehen",
+    "viewCode": "Code ansehen"
+  },
+  "contact": {
+    "title": "Kontakt aufnehmen",
+    "subtitle": "Lass uns zusammenarbeiten",
+    "name": "Name",
+    "email": "E-Mail",
+    "message": "Nachricht",
+    "send": "Nachricht senden"
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Hamza. Alle Rechte vorbehalten.",
+    "description": "Full-Stack-Entwickler, der sich leidenschaftlich für die Erstellung erstaunlicher Weberfahrungen einsetzt.",
+    "links": {
+      "home": "Startseite",
+      "about": "Über mich",
+      "skills": "Fähigkeiten",
+      "projects": "Projekte",
+      "contact": "Kontakt"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "email": "E-Mail"
+    }
+  },
+  "language": {
+    "english": "Englisch",
+    "german": "Deutsch",
+    "chinese": "Chinesisch",
+    "arabic": "Arabisch",
+    "spanish": "Spanisch"
+  }
+}

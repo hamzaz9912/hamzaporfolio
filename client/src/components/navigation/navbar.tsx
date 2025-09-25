@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Moon, Sun, Monitor, Sparkles, Code2, Zap, Star } from "lucide-react";
+import { Menu, X, Languages, Sparkles, Code2, Zap, Star } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { useTheme } from "@/components/theme-provider";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -10,11 +9,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useTranslation } from "react-i18next";
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [location] = useLocation();
-  const { setTheme, theme } = useTheme();
+  const { t, i18n } = useTranslation();
   const [scrolled, setScrolled] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -27,13 +27,13 @@ export default function Navbar() {
   }, []);
 
   const navItems = [
-    { href: "/", label: "Home", icon: "🏠" },
-    { href: "/about", label: "About", icon: "👨‍💻" },
-    { href: "/skills", label: "Skills", icon: "⚡" },
-    { href: "/projects", label: "Projects", icon: "🚀" },
-    { href: "/contact", label: "Contact", icon: "📞" },
-    { href: "/tech-news", label: "Tech News", icon: "📰" },
-    { href: "/experiences", label: "Experience", icon: "💼" },
+    { href: "/", label: t('nav.home'), icon: "🏠" },
+    { href: "/about", label: t('nav.about'), icon: "👨‍💻" },
+    { href: "/skills", label: t('nav.skills'), icon: "⚡" },
+    { href: "/projects", label: t('nav.projects'), icon: "🚀" },
+    { href: "/contact", label: t('nav.contact'), icon: "📞" },
+    { href: "/tech-news", label: t('nav.techNews'), icon: "📰" },
+    { href: "/experiences", label: t('nav.experiences'), icon: "💼" },
   ];
 
   return (
@@ -235,7 +235,7 @@ export default function Navbar() {
               })}
             </div>
             
-            {/* Enhanced Theme Toggle */}
+            {/* Language Switcher */}
             <motion.div
               initial={{ opacity: 0, scale: 0 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -247,61 +247,74 @@ export default function Navbar() {
                   <motion.button
                     whileHover={{ scale: 1.1, rotate: 15 }}
                     whileTap={{ scale: 0.9 }}
-                    className="relative h-12 w-12 rounded-2xl bg-gradient-to-br from-orange-400 to-pink-500 dark:from-indigo-500 dark:to-purple-600 flex items-center justify-center transition-all duration-300 hover:shadow-xl border border-white/20"
+                    className="relative h-12 w-12 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center transition-all duration-300 hover:shadow-xl border border-white/20"
                   >
-                    <Sun className="h-5 w-5 text-white rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                    <Moon className="absolute h-5 w-5 text-white rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                    <span className="sr-only">Toggle theme</span>
+                    <Languages className="h-5 w-5 text-white" />
+                    <span className="sr-only">Change language</span>
                   </motion.button>
                 </DropdownMenuTrigger>
-                <DropdownMenuContent 
-                  align="end" 
-                  className="bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-white/20 dark:border-gray-700/50 rounded-2xl"
+                <DropdownMenuContent
+                  align="end"
+                  className="bg-white/95 backdrop-blur-xl border border-white/20 rounded-2xl"
                 >
-                  <DropdownMenuItem onClick={() => setTheme("light")} className="cursor-pointer rounded-xl">
-                    <Sun className="mr-2 h-4 w-4" />
-                    <span>Light</span>
+                  <DropdownMenuItem onClick={() => i18n.changeLanguage('en')} className="cursor-pointer rounded-xl">
+                    <span className="mr-2">🇺🇸</span>
+                    <span>{t('language.english')}</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setTheme("dark")} className="cursor-pointer rounded-xl">
-                    <Moon className="mr-2 h-4 w-4" />
-                    <span>Dark</span>
+                  <DropdownMenuItem onClick={() => i18n.changeLanguage('de')} className="cursor-pointer rounded-xl">
+                    <span className="mr-2">🇩🇪</span>
+                    <span>{t('language.german')}</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => setTheme("system")} className="cursor-pointer rounded-xl">
-                    <Monitor className="mr-2 h-4 w-4" />
-                    <span>System</span>
+                  <DropdownMenuItem onClick={() => i18n.changeLanguage('zh')} className="cursor-pointer rounded-xl">
+                    <span className="mr-2">🇨🇳</span>
+                    <span>{t('language.chinese')}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => i18n.changeLanguage('ar')} className="cursor-pointer rounded-xl">
+                    <span className="mr-2">🇸🇦</span>
+                    <span>{t('language.arabic')}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => i18n.changeLanguage('es')} className="cursor-pointer rounded-xl">
+                    <span className="mr-2">🇪🇸</span>
+                    <span>{t('language.spanish')}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </motion.div>
           </div>
           
-          {/* Enhanced Mobile Actions */}
+          {/* Mobile Language Switcher */}
           <div className="lg:hidden flex items-center space-x-3">
-            {/* Mobile Theme Toggle */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <motion.button
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  className="h-10 w-10 rounded-xl bg-gradient-to-br from-orange-400 to-pink-500 dark:from-indigo-500 dark:to-purple-600 flex items-center justify-center border border-white/20"
+                  className="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center border border-white/20"
                 >
-                  <Sun className="h-4 w-4 text-white rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-                  <Moon className="absolute h-4 w-4 text-white rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-                  <span className="sr-only">Toggle theme</span>
+                  <Languages className="h-4 w-4 text-white" />
+                  <span className="sr-only">Change language</span>
                 </motion.button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="rounded-2xl">
-                <DropdownMenuItem onClick={() => setTheme("light")} className="rounded-xl">
-                  <Sun className="mr-2 h-4 w-4" />
-                  <span>Light</span>
+                <DropdownMenuItem onClick={() => i18n.changeLanguage('en')} className="rounded-xl">
+                  <span className="mr-2">🇺🇸</span>
+                  <span>{t('language.english')}</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("dark")} className="rounded-xl">
-                  <Moon className="mr-2 h-4 w-4" />
-                  <span>Dark</span>
+                <DropdownMenuItem onClick={() => i18n.changeLanguage('de')} className="rounded-xl">
+                  <span className="mr-2">🇩🇪</span>
+                  <span>{t('language.german')}</span>
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setTheme("system")} className="rounded-xl">
-                  <Monitor className="mr-2 h-4 w-4" />
-                  <span>System</span>
+                <DropdownMenuItem onClick={() => i18n.changeLanguage('zh')} className="rounded-xl">
+                  <span className="mr-2">🇨🇳</span>
+                  <span>{t('language.chinese')}</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => i18n.changeLanguage('ar')} className="rounded-xl">
+                  <span className="mr-2">🇸🇦</span>
+                  <span>{t('language.arabic')}</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => i18n.changeLanguage('es')} className="rounded-xl">
+                  <span className="mr-2">🇪🇸</span>
+                  <span>{t('language.spanish')}</span>
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>

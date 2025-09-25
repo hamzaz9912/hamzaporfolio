@@ -1,0 +1,175 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact",
+    "techNews": "Tech News",
+    "experiences": "Experience"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Muhammad Hamza",
+    "title": "Full Stack Developer",
+    "description": "3+ years of experience building scalable, modern web applications with MERN stack and AI integration",
+    "downloadResume": "Download Resume",
+    "viewWork": "View My Work",
+    "roles": [
+      "MERN Stack Developer",
+      "Full Stack Engineer",
+      "React Native Developer",
+      "AI Integration Expert"
+    ],
+    "slides": [
+      {
+        "title": "3+ Years Experience",
+        "subtitle": "From React Native to Full Stack",
+        "description": "Journey from Kodex Tech intern to Software Engineer at Built in Logix",
+        "stats": ["20+ Projects", "4 Companies", "MERN Stack Expert"]
+      },
+      {
+        "title": "AI-Powered Solutions",
+        "subtitle": "Modern Web Applications",
+        "description": "Specializing in intelligent chatbots and AI integration for enhanced user experiences",
+        "stats": ["OpenAI Integration", "Smart Chatbots", "Interactive UIs"]
+      },
+      {
+        "title": "Full Stack Mastery",
+        "subtitle": "MERN Stack Excellence",
+        "description": "Expert in MongoDB, Express.js, React.js, Node.js with TypeScript and modern tooling",
+        "stats": ["React.js", "Node.js", "TypeScript"]
+      }
+    ]
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Get to know me better",
+    "description": "I'm a passionate full-stack developer with expertise in modern web technologies. I love creating user-friendly applications and solving complex problems.",
+    "passionateTitle": "Passionate Full-Stack Developer",
+    "experience": "With over 3 years of experience in MERN stack development, I specialize in creating robust, scalable web applications.",
+    "journey": "My journey began after completing my Bachelor's degree in December 2021, starting as a React Native intern at Kodex Tech.",
+    "growth": "From React Native development at Kodex Tech to MERN stack expertise at Bravin Tech, PSEB bootcamp training, and now as a Software Engineer at Built in Logix, I've consistently grown through each role.",
+    "stats": {
+      "experience": "3+ Years",
+      "projects": "50+",
+      "technologies": "15+",
+      "satisfaction": "100%"
+    },
+    "statsLabels": {
+      "experience": "Experience",
+      "projects": "Projects Completed",
+      "technologies": "Technologies Mastered",
+      "satisfaction": "Client Satisfaction"
+    }
+  },
+  "skills": {
+    "title": "Technical Skills",
+    "subtitle": "Technologies I work with",
+    "mernTitle": "MERN Stack Specialist",
+    "mernDescription": "Expert in MongoDB, Express.js, React.js, and Node.js with hands-on experience building full-stack applications from concept to deployment.",
+    "stats": {
+      "technologies": "12+ Technologies",
+      "experience": "3+ Years Experience",
+      "projects": "50+ Projects Built"
+    },
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "database": "Database",
+      "tools": "Tools & Technologies",
+      "mobile": "Mobile Development"
+    }
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "subtitle": "Some of my recent work",
+    "viewProject": "View Project",
+    "viewCode": "View Code",
+    "demo": "Live Demo",
+    "github": "GitHub"
+  },
+  "contact": {
+    "title": "Get In Touch",
+    "subtitle": "Let's work together",
+    "description": "I'm always open to discussing new opportunities and interesting projects. Feel free to reach out!",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Failed to send message. Please try again."
+  },
+  "experiences": {
+    "title": "Work Experience",
+    "subtitle": "My professional journey",
+    "current": "Current",
+    "experiences": [
+      {
+        "company": "Built in Logix",
+        "position": "Software Engineer",
+        "period": "2024 - Present",
+        "description": "Working as a Software Engineer, developing full-stack applications and leading development projects.",
+        "technologies": ["React", "Node.js", "MongoDB", "TypeScript"]
+      },
+      {
+        "company": "Built in Logix",
+        "position": "Associate Developer",
+        "period": "2023 - 2024",
+        "description": "Started as Associate Developer, gained experience in MERN stack development and project management.",
+        "technologies": ["MERN Stack", "JavaScript", "Git", "Agile"]
+      },
+      {
+        "company": "Pakistan Software Export Board",
+        "position": "Course Completion",
+        "period": "2023",
+        "description": "Completed comprehensive software development course covering modern technologies and best practices.",
+        "technologies": ["Full Stack Development", "Software Engineering", "Project Management"]
+      },
+      {
+        "company": "Bravinn Tech",
+        "position": "Associate Software Engineer",
+        "period": "2022 - 2023",
+        "description": "Joined as Associate Software Engineer after 2 months internship, worked on various client projects.",
+        "technologies": ["React Native", "Node.js", "Express.js", "MongoDB"]
+      },
+      {
+        "company": "Kodex Tech",
+        "position": "React Native Developer Intern",
+        "period": "2022",
+        "description": "Started my professional journey as a React Native intern, learning mobile app development.",
+        "technologies": ["React Native", "JavaScript", "Mobile Development"]
+      }
+    ]
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Hamza. All rights reserved.",
+    "description": "Full Stack Developer passionate about creating amazing web experiences.",
+    "links": {
+      "home": "Home",
+      "about": "About",
+      "skills": "Skills",
+      "projects": "Projects",
+      "contact": "Contact"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "email": "Email"
+    }
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": {
+    "english": "English",
+    "german": "German",
+    "chinese": "Chinese",
+    "arabic": "Arabic",
+    "spanish": "Spanish"
+  }
+}

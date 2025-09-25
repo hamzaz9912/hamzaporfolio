@@ -1,11 +1,13 @@
 import { Award, Code2, Zap, Heart } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function About() {
+  const { t } = useTranslation();
   const achievements = [
-    { icon: Code2, title: "3+ Years", description: "Experience", color: "text-blue-500" },
-    { icon: Award, title: "50+", description: "Projects Completed", color: "text-green-500" },
-    { icon: Zap, title: "15+", description: "Technologies Mastered", color: "text-yellow-500" },
-    { icon: Heart, title: "100%", description: "Client Satisfaction", color: "text-red-500" },
+    { icon: Code2, title: t('about.stats.experience'), description: t('about.statsLabels.experience'), color: "text-blue-500" },
+    { icon: Award, title: t('about.stats.projects'), description: t('about.statsLabels.projects'), color: "text-green-500" },
+    { icon: Zap, title: t('about.stats.technologies'), description: t('about.statsLabels.technologies'), color: "text-yellow-500" },
+    { icon: Heart, title: t('about.stats.satisfaction'), description: t('about.statsLabels.satisfaction'), color: "text-red-500" },
   ];
 
   return (
@@ -20,7 +22,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="scroll-animate">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-6 text-foreground animate-slideUp">About Me</h2>
+            <h2 className="text-4xl font-bold mb-6 text-foreground animate-slideUp">{t('about.title')}</h2>
             <div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto rounded-full animate-scaleIn"></div>
           </div>
 
@@ -30,7 +32,7 @@ export default function About() {
               <div className="relative group">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-2xl transform rotate-6 group-hover:rotate-12 transition-transform duration-500"></div>
                 <img
-                  src="https://res.cloudinary.com/dl17n8mof/image/upload/v1756836540/HAMZA_gcinsj.png"
+                  src="https://res.cloudinary.com/dl17n8mof/image/upload/e_background_removal/u_image:upload:samples:chair-and-coffee-table/c_thumb,w_1.0,h_1.0,fl_relative.layer_apply/c_crop,ar_1:1,f_png/v1758790370/hamza_image_dhzehc.jpg"
                   alt="Professional headshot of Muhammad Hamza"
                   className="relative w-full max-w-md mx-auto rounded-2xl shadow-2xl transform group-hover:scale-105 transition-all duration-500 border-4 border-white dark:border-gray-800"
                   data-testid="img-profile"
@@ -50,19 +52,15 @@ export default function About() {
             <div className="animate-slideInRight">
               <div className="space-y-6">
                 <h3 className="text-3xl font-bold text-foreground mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  Passionate Full-Stack Developer
+                  {t('about.passionateTitle')}
                 </h3>
                 
                 <div className="space-y-4">
                   <p className="text-muted-foreground leading-relaxed text-lg animate-fadeIn" style={{ animationDelay: '0.2s' }}>
-                    With over 3 years of experience in MERN stack development, I specialize in creating 
-                    robust, scalable web applications. My journey began after completing my Bachelor's degree 
-                    in December 2021, starting as a React Native intern at Kodex Tech.
+                    {t('about.experience')} {t('about.journey')}
                   </p>
                   <p className="text-muted-foreground leading-relaxed text-lg animate-fadeIn" style={{ animationDelay: '0.4s' }}>
-                    From React Native development at Kodex Tech to MERN stack expertise at Bravin Tech, 
-                    PSEB bootcamp training, and now as a Software Engineer at Built in Logix, I've 
-                    consistently grown through each role, turning complex problems into elegant solutions.
+                    {t('about.growth')}
                   </p>
                 </div>
 

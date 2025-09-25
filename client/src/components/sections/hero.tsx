@@ -1,50 +1,31 @@
 import { ChevronDown, Code, Sparkles, Terminal, Brackets, Zap, GitBranch, Database, Cpu, ChevronLeft, ChevronRight, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/button";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 export default function Hero() {
+  const { t } = useTranslation();
   const [displayedText, setDisplayedText] = useState("");
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
   const [currentSlide, setCurrentSlide] = useState(0);
-  
-  const roles = [
-    "MERN Stack Developer",
-    "Full Stack Engineer", 
-    "React Native Developer",
-    "AI Integration Expert"
-  ];
+
+  const roles = t('hero.roles', { returnObjects: true }) as string[];
 
   // Carousel slides showcasing portfolio highlights
-  const portfolioSlides = [
-    {
-      id: 1,
-      title: "3+ Years Experience",
-      subtitle: "From React Native to Full Stack",
-      description: "Journey from Kodex Tech intern to Software Engineer at Built in Logix",
-      background: "from-blue-600 via-purple-600 to-cyan-600",
-      icon: <Terminal className="w-12 h-12" />,
-      stats: ["20+ Projects", "4 Companies", "MERN Stack Expert"]
-    },
-    {
-      id: 2,
-      title: "AI-Powered Solutions",
-      subtitle: "Modern Web Applications",
-      description: "Specializing in intelligent chatbots and AI integration for enhanced user experiences",
-      background: "from-purple-600 via-pink-600 to-orange-600",
-      icon: <Sparkles className="w-12 h-12" />,
-      stats: ["OpenAI Integration", "Smart Chatbots", "Interactive UIs"]
-    },
-    {
-      id: 3,
-      title: "Full Stack Mastery",
-      subtitle: "MERN Stack Excellence",
-      description: "Expert in MongoDB, Express.js, React.js, Node.js with TypeScript and modern tooling",
-      background: "from-green-600 via-blue-600 to-purple-600",
-      icon: <Database className="w-12 h-12" />,
-      stats: ["React.js", "Node.js", "TypeScript"]
-    }
-  ];
+  const portfolioSlides = (t('hero.slides', { returnObjects: true }) as any[]).map((slide, index) => ({
+    id: index + 1,
+    title: slide.title,
+    subtitle: slide.subtitle,
+    description: slide.description,
+    background: index === 0 ? "from-blue-600 via-purple-600 to-cyan-600" :
+                index === 1 ? "from-purple-600 via-pink-600 to-orange-600" :
+                "from-green-600 via-blue-600 to-purple-600",
+    icon: index === 0 ? <Terminal className="w-12 h-12" /> :
+          index === 1 ? <Sparkles className="w-12 h-12" /> :
+          <Database className="w-12 h-12" />,
+    stats: slide.stats
+  }));
   
   const fullText = roles[currentRoleIndex];
   
@@ -161,8 +142,8 @@ export default function Hero() {
                     <Code className="text-4xl text-white group-hover:scale-110 transition-transform duration-300" />
                   </div>
                   <div className="text-left">
-                    <div className="text-white/70 text-sm font-medium">👋 Hello, I'm</div>
-                    <div className="text-2xl font-bold text-white">Muhammad Hamza</div>
+                    <div className="text-white/70 text-sm font-medium">👋 {t('hero.greeting')}</div>
+                    <div className="text-2xl font-bold text-white">{t('hero.name')}</div>
                   </div>
                 </div>
                 
@@ -183,7 +164,7 @@ export default function Hero() {
                 </div>
                 
                 <p className="text-lg text-white/80 max-w-xl">
-                  <span className="text-cyan-300 font-mono">//</span> 3+ years of experience building scalable, modern web applications with MERN stack and AI integration
+                  <span className="text-cyan-300 font-mono">//</span> {t('hero.description')}
                 </p>
                 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -193,7 +174,7 @@ export default function Hero() {
                     data-testid="button-download-resume"
                   >
                     <Terminal className="mr-2 w-5 h-5" />
-                    <span>Download Resume</span>
+                    <span>{t('hero.downloadResume')}</span>
                   </Button>
                   <a
                     href="#projects"
@@ -201,7 +182,7 @@ export default function Hero() {
                     data-testid="link-view-work"
                   >
                     <Code className="mr-2 w-5 h-5" />
-                    <span>View My Work</span>
+                    <span>{t('hero.viewWork')}</span>
                   </a>
                 </div>
               </motion.div>
@@ -259,14 +240,14 @@ export default function Hero() {
                         
                         {/* Stats */}
                         <div className="flex flex-wrap justify-center gap-3">
-                          {currentSlideData.stats.map((stat, index) => (
+                            {currentSlideData.stats.map((stat: string, index: number) => (
                             <span
                               key={index}
                               className="px-4 py-2 bg-white/20 rounded-full text-sm font-medium text-white border border-white/30"
                             >
                               {stat}
                             </span>
-                          ))}
+                            ))}
                         </div>
                       </div>
                     </motion.div>

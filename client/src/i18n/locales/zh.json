@@ -1,0 +1,164 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于我",
+    "skills": "技能",
+    "projects": "项目",
+    "contact": "联系",
+    "techNews": "科技新闻",
+    "experiences": "经验"
+  },
+  "hero": {
+    "greeting": "你好，我是",
+    "name": "Muhammad Hamza",
+    "title": "全栈开发者",
+    "description": "拥有3+年使用MERN堆栈和AI集成构建可扩展现代Web应用程序的经验",
+    "downloadResume": "下载简历",
+    "viewWork": "查看我的作品",
+    "roles": [
+      "MERN堆栈开发者",
+      "全栈工程师",
+      "React Native开发者",
+      "AI集成专家"
+    ],
+    "slides": [
+      {
+        "title": "3+年经验",
+        "subtitle": "从React Native到全栈",
+        "description": "从Kodex Tech实习生到Built in Logix软件工程师的旅程",
+        "stats": ["20+项目", "4家公司", "MERN堆栈专家"]
+      },
+      {
+        "title": "AI驱动的解决方案",
+        "subtitle": "现代Web应用程序",
+        "description": "专注于智能聊天机器人和AI集成，以增强用户体验",
+        "stats": ["OpenAI集成", "智能聊天机器人", "交互式UI"]
+      },
+      {
+        "title": "全栈精通",
+        "subtitle": "MERN堆栈卓越",
+        "description": "在MongoDB、Express.js、React.js、Node.js中使用TypeScript和现代工具的专家",
+        "stats": ["React.js", "Node.js", "TypeScript"]
+      }
+    ]
+  },
+  "about": {
+    "title": "关于我",
+    "subtitle": "了解更多关于我的信息",
+    "description": "我是一名充满热情的全栈开发者，在现代Web技术方面有专长。我喜欢创建用户友好的应用程序并解决复杂问题。",
+    "passionateTitle": "充满热情的全栈开发者",
+    "experience": "拥有超过3年的MERN堆栈开发经验，我专注于创建强大且可扩展的Web应用程序。",
+    "journey": "我的旅程始于2021年12月毕业后，开始作为Kodex Tech的React Native实习生。",
+    "growth": "从Kodex Tech的React Native开发到Bravinn Tech的MERN堆栈经验、PSEB Bootcamp培训，现在作为Built in Logix的软件工程师，我通过每个角色不断发展。",
+    "stats": {
+      "experience": "3+年",
+      "projects": "50+",
+      "technologies": "15+",
+      "satisfaction": "100%"
+    },
+    "statsLabels": {
+      "experience": "经验",
+      "projects": "已完成项目",
+      "technologies": "掌握的技术",
+      "satisfaction": "客户满意度"
+    }
+  },
+  "skills": {
+    "title": "技术技能",
+    "subtitle": "我使用的技术",
+    "mernTitle": "MERN堆栈专家",
+    "mernDescription": "在MongoDB、Express.js、React.js和Node.js方面的专家，具有从概念到部署创建全栈应用程序的实践经验。",
+    "stats": {
+      "technologies": "12+项技术",
+      "experience": "3+年经验",
+      "projects": "50+个已创建项目"
+    },
+    "categories": {
+      "frontend": "前端",
+      "backend": "后端",
+      "database": "数据库",
+      "tools": "工具和技术",
+      "mobile": "移动开发"
+    }
+  },
+  "experiences": {
+    "title": "工作经验",
+    "subtitle": "我的职业旅程",
+    "current": "当前",
+    "experiences": [
+      {
+        "company": "Built in Logix",
+        "position": "软件工程师",
+        "period": "2024 - 至今",
+        "description": "担任软件工程师，开发全栈应用程序并领导开发项目。",
+        "technologies": ["React", "Node.js", "MongoDB", "TypeScript"]
+      },
+      {
+        "company": "Built in Logix",
+        "position": "助理开发者",
+        "period": "2023 - 2024",
+        "description": "从助理开发者开始，在MERN堆栈开发和项目管理方面获得经验。",
+        "technologies": ["MERN堆栈", "JavaScript", "Git", "Agile"]
+      },
+      {
+        "company": "Pakistan Software Export Board",
+        "position": "课程完成",
+        "period": "2023",
+        "description": "完成涵盖现代技术和最佳实践的综合软件开发课程。",
+        "technologies": ["全栈开发", "软件工程", "项目管理"]
+      },
+      {
+        "company": "Bravinn Tech",
+        "position": "助理软件工程师",
+        "period": "2022 - 2023",
+        "description": "在2个月实习后加入作为助理软件工程师，在多个客户项目中工作。",
+        "technologies": ["React Native", "Node.js", "Express.js", "MongoDB"]
+      },
+      {
+        "company": "Kodex Tech",
+        "position": "React Native开发者实习生",
+        "period": "2022",
+        "description": "开始职业生涯作为React Native实习生，学习移动应用程序开发。",
+        "technologies": ["React Native", "JavaScript", "移动开发"]
+      }
+    ]
+  },
+  "projects": {
+    "title": "精选项目",
+    "subtitle": "我最近的一些工作",
+    "viewProject": "查看项目",
+    "viewCode": "查看代码"
+  },
+  "contact": {
+    "title": "联系我",
+    "subtitle": "让我们一起合作",
+    "name": "姓名",
+    "email": "电子邮件",
+    "message": "消息",
+    "send": "发送消息"
+  },
+  "footer": {
+    "copyright": "© 2024 Muhammad Hamza。保留所有权利。",
+    "description": "致力于创建令人惊叹的Web体验的全栈开发者。",
+    "links": {
+      "home": "首页",
+      "about": "关于我",
+      "skills": "技能",
+      "projects": "项目",
+      "contact": "联系"
+    },
+    "social": {
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "twitter": "Twitter",
+      "email": "电子邮件"
+    }
+  },
+  "language": {
+    "english": "英语",
+    "german": "德语",
+    "chinese": "中文",
+    "arabic": "阿拉伯语",
+    "spanish": "西班牙语"
+  }
+}

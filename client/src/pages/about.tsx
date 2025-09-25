@@ -1,12 +1,17 @@
 import { motion } from "framer-motion";
+import { useEffect } from "react";
 import { Code, Heart, Coffee, Target, Award, Users } from "lucide-react";
-import Navbar from "@/components/navigation/navbar";
-import Footer from "@/components/sections/footer";
-import FloatingButtons from "@/components/ui/floating-buttons";
-import BackToTop from "@/components/ui/back-to-top";
-import Chatbot from "@/components/ui/chatbot";
+import Navbar from "../components/navigation/navbar";
+import Footer from "../components/sections/footer";
+import FloatingButtons from "../components/ui/floating-buttons";
+import BackToTop from "../components/ui/back-to-top";
+import Chatbot from "../components/ui/chatbot";
 
 export default function About() {
+  useEffect(() => {
+    // Ensure page scrolls to top when component mounts
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
   const achievements = [
     { icon: Code, title: "50+ Projects Completed", desc: "Full-stack applications across various domains" },
     { icon: Users, title: "Happy Clients", desc: "Satisfied customers worldwide" },
